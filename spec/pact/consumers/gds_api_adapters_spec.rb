@@ -15,6 +15,7 @@ Pact::V2::Provider::ProviderStateConfiguration.include(
   GdsApi::TestHelpers::ContentStore,
 )
 
+# rubocop:disable RSpec/EmptyExampleGroup
 RSpec.describe "Verify pacts from GDS API Adapter", :pact_v2 do
   http_pact_provider "Bank Holidays API", opts: {
     http_port: 9292,
@@ -41,3 +42,4 @@ RSpec.describe "Verify pacts from GDS API Adapter", :pact_v2 do
     end
   end
 end
+# rubocop:enable RSpec/EmptyExampleGroup

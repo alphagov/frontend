@@ -508,6 +508,8 @@ GEM
       thor (>= 0.20, < 2.0)
       webrick (~> 1.8)
       zeitwerk (~> 2.3)
+    pact-ffi (0.5.8.1-aarch64-linux)
+      ffi (~> 1.15)
     pact-mock_service (3.12.4)
       find_a_port (~> 1.0.1)
       json
@@ -756,7 +758,7 @@ GEM
     zeitwerk (2.8.3)
 
 PLATFORMS
-  ruby
+  aarch64-linux
 
 DEPENDENCIES
   addressable
@@ -784,6 +786,7 @@ DEPENDENCIES
   i18n-coverage
   listen
   pact (~> 1.67)
+  pact-ffi
   percy-capybara (~> 5.0)
   plek
   pry-byebug

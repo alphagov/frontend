@@ -38,6 +38,7 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "govuk_test"
   gem "pact", "~> 1.67", require: false
+  gem "pact-ffi"
   gem "pry-byebug"
   gem "rubocop-govuk"
 end

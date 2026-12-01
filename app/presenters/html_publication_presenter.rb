@@ -61,12 +61,12 @@ class HtmlPublicationPresenter < ContentItemPresenter
     "https://assets.publishing.service.gov.uk/media/6aba3abbfe72ed1e2b02f105/JD24_JD25_Figure8_Region_proportion.svg",
     "https://assets.publishing.service.gov.uk/media/6aba3ac5fe72ed1e2b02f106/JD24_JD25_Figure9_Percent_change_Regions.svg",
     "https://assets.publishing.service.gov.uk/media/6aba3acffe72ed1e2b02f107/JD24_JD25_Figure10_Age.svg",
-    "https://assets.publishing.service.gov.uk/media/6aba3adba9c3d267bcccef78/JD24_JD25_Figure11_Age_Proportion.svg"
+    "https://assets.publishing.service.gov.uk/media/6aba3adba9c3d267bcccef78/JD24_JD25_Figure11_Age_Proportion.svg",
   ].freeze
 
   def remove_headings(body)
     HEADINGS_TO_REMOVE.each do |heading|
-      body = body.gsub("<p><strong>#{heading}</strong></p>","")
+      body = body.gsub("<p><strong>#{heading}</strong></p>", "")
     end
     body
   end
@@ -75,14 +75,13 @@ class HtmlPublicationPresenter < ContentItemPresenter
     [figure_1_html, figure_3_html, figure_4_html, figure_5_html, figure_7_html, figure_8_html, figure_9_html, figure_10_html, figure_11_html]
   end
 
-
   def body
     return content_item.body unless is_chart_candidate?
 
     body = remove_headings(content_item.body)
 
     CHARTS_TO_REPLACE.each_with_index do |chart_img_src, index|
-      legacy_chart_html = '<figure class="image embedded"><div class="img"><img src="' + chart_img_src + '" alt=""></div></figure>'
+      legacy_chart_html = "<figure class=\"image embedded\"><div class=\"img\"><img src=\"#{chart_img_src}\" alt=\"\"></div></figure>"
       body = body.gsub(legacy_chart_html, updated_charts[index])
     end
     body
@@ -406,7 +405,7 @@ class HtmlPublicationPresenter < ContentItemPresenter
             0,
             -2.5,
             -3.2,
-            -13.0
+            -13.0,
           ],
         },
       ],
@@ -455,7 +454,7 @@ class HtmlPublicationPresenter < ContentItemPresenter
             8.5,
             -4.9,
             6.4,
-            6.8
+            6.8,
           ],
         },
       ],
@@ -504,7 +503,7 @@ class HtmlPublicationPresenter < ContentItemPresenter
             27.0,
             22.8,
             12.8,
-            2.6
+            2.6,
           ],
         },
       ],

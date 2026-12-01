@@ -1,7 +1,7 @@
 RSpec.describe SimpleSmartAnswers::Flow do
   subject(:flow) { described_class.new(nodes) }
 
-  context "when finding nodes" do
+  context "when finding nodes..." do
     let(:nodes) do
       [
         {

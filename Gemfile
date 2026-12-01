@@ -36,8 +36,6 @@ group :development, :test do
   gem "erb_lint"
   gem "factory_bot_rails"
   gem "govuk_test"
-  gem "pact", "~> 1.67", require: false
-  gem "pact_broker-client"
   gem "pry-byebug"
   gem "rubocop-govuk"
 end
@@ -46,8 +44,10 @@ group :test do
   gem "capybara"
   gem "govuk_schemas"
   gem "i18n-coverage"
+  gem "pact", require: false
   gem "percy-capybara", "~> 5.0"
   gem "rails-controller-testing"
+  gem "rspec", require: false
   gem "rspec-rails"
   gem "selenium-webdriver", "~> 4.54"
   gem "simplecov"

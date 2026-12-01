@@ -1,6 +1,6 @@
 require "simplecov"
 
-unless ENV["DISABLE_SIMPLECOV"]
+unless ENV["DISABLE_SIMPLECOV"] || ARGV.any? { |arg| arg.include?("pact") }
   SimpleCov.start "rails" do
     cover_views
     enable_coverage :branch

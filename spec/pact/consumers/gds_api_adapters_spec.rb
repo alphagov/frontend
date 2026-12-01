@@ -2,21 +2,19 @@ ENV["PACT_DO_NOT_TRACK"] = "true"
 
 require File.expand_path("../../../config/environment", __dir__)
 
-require "pact/v2"
-require "pact/v2/rspec"
+require "pact/rspec"
 
-require "pact/provider/rspec"
 require "webmock/rspec"
 require "gds_api/test_helpers/content_store"
 
-Pact::V2::Provider::ProviderStateConfiguration.include(
+Pact::Provider::ProviderStateConfiguration.include(
   WebMock::API,
   WebMock::Matchers,
   GdsApi::TestHelpers::ContentStore,
 )
 
 # rubocop:disable RSpec/EmptyExampleGroup
-RSpec.describe "Verify pacts from GDS API Adapter", :pact_v2 do
+RSpec.describe "Verify pacts from GDS API Adapter", :pact do
   http_pact_provider "Bank Holidays API", opts: {
     http_port: 9292,
     pact_uri: ENV["PACT_URI"],

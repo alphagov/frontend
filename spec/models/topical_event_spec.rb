@@ -3,7 +3,7 @@ RSpec.describe TopicalEvent do
 
   subject(:topical_event) { described_class.new(content_store_response) }
 
-  let(:content_store_response) { GovukSchemas::Example.find("topical_event", example_name: "western-balkans-summit-london-2018") }
+  let(:content_store_response) { GovukSchemas::Example.find("topical_event", example_name: "topical-event") }
 
   let(:search_results) do
     {
@@ -22,18 +22,12 @@ RSpec.describe TopicalEvent do
   before { stub_any_search.to_return(body: search_results.to_json) }
 
   describe "#header_image" do
-    let(:content_store_response) { GovukSchemas::Example.find("topical_event", example_name:) }
-    let(:example_name) { "topical-event" }
-
     it "returns the first image of type header" do
       expect(topical_event.header_image[:type]).to eq("header")
     end
   end
 
   describe "#logo_image" do
-    let(:content_store_response) { GovukSchemas::Example.find("topical_event", example_name:) }
-    let(:example_name) { "topical-event" }
-
     it "returns the first image of type logo" do
       expect(topical_event.logo_image[:type]).to eq("logo")
     end

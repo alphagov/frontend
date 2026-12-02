@@ -21,21 +21,6 @@ class TopicalEvent < ContentItem
     details["images"].select { |i| i["type"] == "logo" }.first&.deep_symbolize_keys
   end
 
-  def legacy_logo
-    return unless details["image"]
-
-    {
-      sources: {
-        desktop: details["image"]["high_resolution_url"],
-        desktop_2x: nil,
-        tablet: details["image"]["medium_resolution_url"],
-        tablet_2x: nil,
-        mobile: details["image"]["medium_resolution_url"],
-        mobile_2x: nil,
-      },
-    }
-  end
-
   def featured_items
     (details["ordered_featured_documents"] || []).map do |i|
       {

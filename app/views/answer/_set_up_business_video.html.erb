@@ -1,0 +1,87 @@
+<%# Temporary content for the SetUpBusinessVideo A/B test. %>
+<% video_title = "What is the difference between a sole trader and a limited company?" %>
+
+<div class="app-c-set-up-business-video">
+  <%= render "govuk_publishing_components/components/govspeak" do %>
+    <p><%= link_to video_title, "https://www.youtube.com/watch?v=FybyiPOniz4" %></p>
+  <% end %>
+
+  <h2 class="govuk-!-padding-top-0 govuk-!-margin-bottom-2"><%= video_title %></h2>
+
+  <p>
+    This video explains the key differences between becoming a sole trader and
+    setting up a limited company, including what you need to know about
+    personal liability, profits, tax and registering your business.
+  </p>
+
+  <p class="govuk-!-font-size-16">GOV.UK • 3 minutes 7 seconds</p>
+
+  <%= render "govuk_publishing_components/components/details", {
+    title: "Transcript",
+    margin_bottom: 6,
+  } do %>
+    <p>
+      If you want to start your own business, you'll need to decide how to set it
+      up. This is called choosing a business structure, and the two most popular
+      in the UK are becoming a sole trader and setting up a limited company.
+      But what are the main differences between them?
+    </p>
+
+    <p>
+      First up, one of the big differences is your level of legal risk or liability. As a
+      sole trader, if your business gets into debt, you are personally responsible
+      for it. This is called unlimited liability. With a limited company, you are
+      responsible for debts, but only up to the value of your financial investment
+      in the business. This is called limited liability.
+    </p>
+
+    <p>
+      Next, let's talk about profits. As a sole trader, it's simple. You keep all
+      business profits after tax. With a limited company, there are rules you need
+      to follow when taking money out of a business, which depend on what the
+      money is for and how much you take out.
+    </p>
+
+    <p>
+      Both sole traders and limited companies need to keep accurate records
+      and accounts. Sole traders need to record their income and expenses for
+      their self-assessment tax return, and limited companies must file annual
+      accounts and a tax return at the end of each financial year.
+    </p>
+
+    <p>
+      Next, your business name. As a sole trader, you can choose whatever name
+      you want for your business. If you want to set up a limited company, you'll
+      need to check that your business name isn't the same as another
+      registered company before you choose one.
+    </p>
+
+    <p>
+      There are also differences when it comes to registering your business as a
+      sole trader. You don't need to register your business straight away. You can
+      start work and then once you earn more than £1,000 in a tax year, you'll
+      need to register for self-assessment, which is how you register your
+      business. If you're setting up a limited company, you need to register with
+      Companies House before you begin trading.
+    </p>
+
+    <p>
+      Next, Income Tax. Sole traders will pay Income Tax on any profits and this
+      is paid through self-assessment. With limited companies you may need to
+      pay Income Tax. But this depends on how you take money out of the
+      company.
+    </p>
+
+    <p>
+      Next, Corporation Tax. Sole traders don’t need to pay this, but a limited
+      company will need to pay Corporation Tax on any profits.
+    </p>
+
+    <p>
+      Finally, employment status. As a sole trader you’ll be classed as self-employed.
+      If you set up a limited company, you can either be an employee
+      of the company or what’s called an office holder. For more information
+      about setting up a company, search ‘start your business’ on <%= link_to "GOV.UK", "/" %>.
+    </p>
+  <% end %>
+</div>

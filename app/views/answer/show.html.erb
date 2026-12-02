@@ -2,6 +2,9 @@
   <meta name="description" content="<%= content_item.description %>">
 
   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :faq } %>
+  <% if set_up_business_video_ab_test_page? %>
+    <%= set_up_business_video_variant.analytics_meta_tag.html_safe %>
+  <% end %>
 <% end %>
 
 <% content_for :header do %>
@@ -13,7 +16,7 @@
     direction: page_text_direction,
     disable_youtube_expansions: true,
   } do %>
-    <%= raw(content_item.body) %>
+    <%= raw(answer_body_with_set_up_business_video(content_item.body)) %>
   <% end %>
 <% end %>
 

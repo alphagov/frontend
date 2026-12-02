@@ -10,16 +10,6 @@ class LocationError < StandardError
     "electoralServiceNotAvailable" => "formats.local_transaction.electoral_service_not_available",
   }.freeze
 
-  DATA_RELATED = %w[
-    noLaMatch
-    fullPostcodeNoLocationsApiMatch
-    validPostcodeNoLocation
-    invalidPostcodeFormat
-    invalidUprnFormat
-    validPostcodeNoElectionsMatch
-    validUprnNoElectionsMatch
-  ].freeze
-
   attr_reader :postcode_error, :message, :message_args
 
   def initialize(postcode_error = nil, message_args = {})
@@ -29,9 +19,5 @@ class LocationError < StandardError
     @message = MESSAGES[postcode_error] || "formats.local_transaction.invalid_postcode"
 
     super(@message)
-  end
-
-  def data_related?
-    DATA_RELATED.include?(@postcode_error)
   end
 end

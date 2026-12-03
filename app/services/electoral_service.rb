@@ -1,50 +1,31 @@
 class ElectoralService
-  attr_reader :body, :error
+  MAX_RETRIES = 1
+
+  attr_reader :body
 
   def initialize(postcode: nil, uprn: nil)
     @postcode = postcode
     @uprn = uprn
-    @error = nil
     @body = nil
   end
 
   def make_request
+    retries = MAX_RETRIES
     @body = begin
       Rails.cache.fetch(request_url, expires_in: 1.minute) do
         JSON.parse(RestClient.get(request_url, {}))
       end
-    rescue RestClient::Exception => e
-      @error = assemble_error(e)
-      {}
+    rescue RestClient::InternalServerError => e
+      raise e if retries <= 0
+
+      retries -= 1
+      retry
     end
-  end
-
-  def ok?
-    error.nil? && body.present?
-  end
-
-  def error?
-    error.present?
   end
 
 private
 
   attr_reader :postcode, :uprn
-
-  def assemble_error(exception)
-    if [400, 404].include? exception.http_code
-      if postcode
-        "validPostcodeNoElectionsMatch"
-      else
-        "validUprnNoElectionsMatch"
-      end
-    elsif [500, 502, 503, 504].include? exception.http_code
-      GovukError.notify(exception)
-      "electoralServiceNotAvailable"
-    else
-      raise
-    end
-  end
 
   def request_url
     endpoint = postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"

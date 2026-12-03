@@ -7,18 +7,7 @@ class LocationError < StandardError
     "invalidUprnFormat" => "formats.local_transaction.invalid_uprn",
     "validPostcodeNoElectionsMatch" => "formats.local_transaction.valid_postcode_no_match",
     "validUprnNoElectionsMatch" => "formats.local_transaction.valid_uprn_no_match",
-    "electoralServiceNotAvailable" => "formats.local_transaction.electoral_service_not_available",
   }.freeze
-
-  DATA_RELATED = %w[
-    noLaMatch
-    fullPostcodeNoLocationsApiMatch
-    validPostcodeNoLocation
-    invalidPostcodeFormat
-    invalidUprnFormat
-    validPostcodeNoElectionsMatch
-    validUprnNoElectionsMatch
-  ].freeze
 
   attr_reader :postcode_error, :message, :message_args
 
@@ -29,9 +18,5 @@ class LocationError < StandardError
     @message = MESSAGES[postcode_error] || "formats.local_transaction.invalid_postcode"
 
     super(@message)
-  end
-
-  def data_related?
-    DATA_RELATED.include?(@postcode_error)
   end
 end

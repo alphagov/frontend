@@ -5,8 +5,7 @@ class ElectoralController < ContentItemsController
 
   layout "header_content_sidebar"
 
-  INVALID_POSTCODE = "invalidPostcodeFormat".freeze
-  INVALID_UPRN = "invalidUprnFormat".freeze
+  rescue_from RestClient::InternalServerError, with: :error_503
 
   def show
     @content_item_presenter = LocalTransactionPresenter.new(content_item)
@@ -15,24 +14,20 @@ class ElectoralController < ContentItemsController
     set_postcode_or_uprn
 
     elections_api.make_request
+    @presenter = ElectoralPresenter.new(elections_api.body)
 
-    if elections_api.ok?
-      @presenter = ElectoralPresenter.new(elections_api.body)
-
-      if @presenter.show_picker?
-        render :address_picker and return
-      end
-
-      render :results
-    else
-      @location_error = LocationError.new(elections_api.error)
-      render :index
-    end
+    render @presenter.show_picker? ? :address_picker : :results
   rescue Postcode::InvalidPostcodeError
-    @location_error = LocationError.new(INVALID_POSTCODE)
+    @location_error = LocationError.new("invalidPostcodeFormat")
     render :index
   rescue Uprn::InvalidUprnError
-    @location_error = LocationError.new(INVALID_UPRN)
+    @location_error = LocationError.new("invalidUprnFormat")
+    render :index
+  rescue RestClient::BadRequest
+    @location_error = LocationError.new(@postcode.present? ? "invalidPostcodeFormat" : "invalidUprnFormat")
+    render :index
+  rescue RestClient::NotFound
+    @location_error = LocationError.new(@postcode.present? ? "validPostcodeNoElectionsMatch" : "validUprnNoElectionsMatch")
     render :index
   end
 

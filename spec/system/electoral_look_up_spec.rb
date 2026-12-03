@@ -123,6 +123,36 @@ RSpec.describe "ElectoralLookUp" do
   end
 
   describe "API errors" do
+    context "when the API returns 400" do
+      before { stub_api_postcode_lookup("AB12DE", status: 400) }
+
+      it "displays invalid postcode message" do
+        with_electoral_api_url do
+          search_for(postcode: "AB1 2DE")
+
+          expect(page).to have_text(
+            "This isn't a valid postcode",
+            count: 2,
+          )
+        end
+      end
+    end
+
+    context "when the API returns 400 for an address lookup" do
+      before { stub_api_address_lookup("1234", status: 400) }
+
+      it "displays invalid uprn message" do
+        with_electoral_api_url do
+          visit electoral_services_path(uprn: "1234")
+
+          expect(page).to have_text(
+            "This isn't a valid address",
+            count: 2,
+          )
+        end
+      end
+    end
+
     context "when the API returns 404" do
       before { stub_api_postcode_lookup("AB12DE", status: 404) }
 
@@ -138,10 +168,10 @@ RSpec.describe "ElectoralLookUp" do
       end
     end
 
-    context "when the API returns 400" do
-      before { stub_api_address_lookup("1234", status: 400) }
+    context "when the API returns 404 for an address lookup" do
+      before { stub_api_address_lookup("1234", status: 404) }
 
-      it "displays unfindable address message for a 400" do
+      it "displays unfindable address message" do
         with_electoral_api_url do
           visit electoral_services_path(uprn: "1234")
 
@@ -156,14 +186,11 @@ RSpec.describe "ElectoralLookUp" do
     context "when the API returns 500" do
       before { stub_api_postcode_lookup("LS11UR", status: 500) }
 
-      it "displays election service not available message" do
+      it "returns 503" do
         with_electoral_api_url do
           search_for(postcode: "LS1 1UR")
 
-          expect(page).to have_text(
-            "This service is currently experiencing technical difficulties. Try again later.",
-            count: 1,
-          )
+          expect(page.status_code).to eq(503)
         end
       end
     end

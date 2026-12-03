@@ -48,8 +48,6 @@ module ApplicationHelper
   end
 
   PERCENTAGE_SCROLL_TRACKING_URLS = [
-    "/apply-postal-vote",
-    "/register-to-vote",
     "/guidance/sign-up-for-making-tax-digital-for-income-tax",
     "/guidance/use-making-tax-digital-for-income-tax",
     "/guidance/use-making-tax-digital-for-income-tax/check-if-making-tax-digital-for-income-tax-has-been-added-to-your-hmrc-online-account",

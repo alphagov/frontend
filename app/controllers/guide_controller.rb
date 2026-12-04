@@ -1,6 +1,5 @@
 class GuideController < ContentItemsController
   include Cacheable
-  include PostalVoteVideoAbTestable
 
   helper_method :draft_token
   layout "header_content_sidebar"

@@ -26,7 +26,7 @@ class MiniSite < ContentItem
   end
 
   def ordered_navigation_items
-    content_store_response["details"]["ordered_navigation_items"].map { |item|
+    ordered_navigation_items_list.map { |item|
       navigation_items.find { it.content_id == item["content_id"] }
     }.compact
   end
@@ -36,6 +36,13 @@ class MiniSite < ContentItem
   end
 
 private
+
+  def ordered_navigation_items_list
+    shared_navigations = linked("shared_navigations") || []
+    return [] unless shared_navigations.any?
+
+    shared_navigations.first.content_store_response.dig("details", "ordered_navigation_items") || []
+  end
 
   def navigation_items
     shared_navigations = linked("shared_navigations") || []

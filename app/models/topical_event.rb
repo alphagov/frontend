@@ -1,10 +1,6 @@
 class TopicalEvent < ContentItem
   include EmphasisedOrganisations
 
-  def about_page_link_text
-    details["about_page_link_text"]
-  end
-
   def feed_items
     @feed_items ||= FeedService.new(search_options: { filter_topical_events: base_path.split("/").last }).fetch_related_documents_with_format
   end
@@ -19,21 +15,6 @@ class TopicalEvent < ContentItem
     return unless details["images"]
 
     details["images"].select { |i| i["type"] == "logo" }.first&.deep_symbolize_keys
-  end
-
-  def legacy_logo
-    return unless details["image"]
-
-    {
-      sources: {
-        desktop: details["image"]["high_resolution_url"],
-        desktop_2x: nil,
-        tablet: details["image"]["medium_resolution_url"],
-        tablet_2x: nil,
-        mobile: details["image"]["medium_resolution_url"],
-        mobile_2x: nil,
-      },
-    }
   end
 
   def featured_items

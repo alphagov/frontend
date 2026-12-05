@@ -54,14 +54,6 @@ RSpec.describe TopicalEventPresenter do
         expect(topical_event_presenter.impact_header_image).to be_nil
       end
     end
-
-    context "when there is only a legacy logo" do
-      let(:example_name) { "western-balkans-summit-london-2018" }
-
-      it "returns the legacy logo image" do
-        expect(topical_event_presenter.impact_header_image[:type]).to be_nil
-      end
-    end
   end
 
   describe "#impact_header_image_type" do

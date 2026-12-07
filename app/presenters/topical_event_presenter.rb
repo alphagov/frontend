@@ -23,7 +23,7 @@ class TopicalEventPresenter < ContentItemPresenter
   end
 
   def impact_header_image
-    [content_item.header_image, content_item.logo_image, content_item.legacy_logo].find { it }
+    [content_item.header_image, content_item.logo_image].find { it }
   end
 
   def impact_header_image_type

@@ -18,10 +18,6 @@
     <%= render "govuk_publishing_components/components/govspeak", { margin_bottom: 8 } do %>
       <%= content_item.body.html_safe %>
     <% end %>
-
-    <% if content_item.about_page_link_text.present? %>
-      <p class="govuk-body"><%= link_to(content_item.about_page_link_text, content_item_presenter.about_page_path, class: "govuk-link") %></p>
-    <% end %>
   </div>
 
   <% if content_item_presenter.body_with_image? %>

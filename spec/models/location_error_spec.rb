@@ -19,7 +19,7 @@ RSpec.describe LocationError do
       let(:postcode_error) { "some_error" }
 
       it "sets default message" do
-        expect(location_error.message).to eq("formats.local_transaction.invalid_postcode")
+        expect(location_error.message).to eq("postcode_lookup.invalid")
       end
     end
   end

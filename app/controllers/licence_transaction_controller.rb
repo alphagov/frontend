@@ -31,8 +31,9 @@ class LicenceTransactionController < ContentItemsController
 
   def find
     @content_item_presenter = LicenceTransactionPresenter.new(content_item)
-    @location_error = location_error
-    if @location_error
+    location_err = location_error
+    if location_error
+      @error_message = I18n.t(location_err.message, **location_err.message_args)
       @postcode = postcode
       return render :start
     end
@@ -53,8 +54,8 @@ class LicenceTransactionController < ContentItemsController
     @change_path = licence_transaction_path(slug: params[:slug])
     @onward_path = licence_transaction_multiple_authorities_path(slug: params[:slug])
     render :multiple_authorities
-  rescue Postcode::InvalidPostcodeError
-    @location_error = LocationError.new(INVALID_POSTCODE)
+  rescue Postcode::InvalidPostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
     @postcode = params[:postcode]
     render :start
   end

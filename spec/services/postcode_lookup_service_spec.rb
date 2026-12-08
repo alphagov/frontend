@@ -1,19 +1,17 @@
 RSpec.describe PostcodeLookupService do
-  include GdsApi::TestHelpers::LocationsApi
+  subject(:postcode_lookup) { described_class.new("SW1A 1AA") }
 
-  subject(:postcode_lookup) { described_class.new(postcode) }
-
-  let(:postcode) { "SL3 6NB" }
-
-  before do
-    stub_locations_api_has_location(
-      postcode,
-      [
+  let(:api_response) do
+    {
+      "results" => [
         { "latitude" => 51.0, "longitude" => -0.1, "address" => "1 local street", "local_custodian_code" => 440 },
         { "latitude" => 51.0, "longitude" => -0.1, "address" => "lamp-post", "local_custodian_code" => 7655 },
       ],
-    )
+    }
   end
+  let(:locations_api) { instance_double(GdsApi::LocationsApi, results_for_postcode: api_response) }
+
+  before { allow(Frontend).to receive(:locations_api).and_return(locations_api) }
 
   describe "#addresses" do
     it "returns a map of discovered addresses with custodian codes in openstructs, except the ordnance survey one" do

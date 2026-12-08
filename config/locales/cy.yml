@@ -94,6 +94,7 @@ cy:
     email: E-bost
   continue: Parhau
   cookies:
+    aggregate-usage:
     always_on: Mae angen iddynt fod ymlaen bob amser.
     clicks: beth rydych chi'n clicio arno wrth ymweld â'r wefan
     confirmation_message: Efallai y bydd gwasanaethau'r llywodraeth yn gosod cwcis ychwanegol ac, os felly, bydd ganddynt eu polisi cwcis a'u baner eu hun.
@@ -103,7 +104,9 @@ cy:
     cookies_on_govuk: Cwcis ar GOV.UK
     essential_explanation: Mae'r cwcis hanfodol hyn yn gwneud pethau fel cofio'ch cynnydd drwy ffurflen (er enghraifft, cais am drwydded)
     explanation: Ffeiliau wedi'u cadw ar eich ffôn, eich tabled neu eich cyfrifiadur pan fyddwch chi'n ymweld â gwefan yw cwcis.
+    explanation_choice:
     explanation_html:
+    explanation_link_text:
     four_types: Rydyn ni'n defnyddio 4 math o gwci. Gallwch ddewis pa gwcis rydych chi'n hapus i ni eu defnyddio.
     google_collection:
     google_info: Mae Google Analytics yn gosod cwcis sy'n storio gwybodaeth yn ddi-enw am
@@ -128,6 +131,7 @@ cy:
     save_changes: Cadw'r newidiadau
     services:
     services_additional:
+    services_external:
     third_parties: Efallai y caiff y cwcis hyn eu gosod gan wefannau trydydd parti ac y byddant yn gwneud pethau fel mesur sut rydych chi'n gwylio fideos YouTube sydd ar GOV.UK.
     types:
       campaigns:

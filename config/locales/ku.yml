@@ -94,6 +94,7 @@ ku:
     email: 'ئیمەیڵ '
   continue: بەردەوام بوون
   cookies:
+    aggregate-usage:
     always_on:
     clicks:
     confirmation_message:
@@ -103,7 +104,9 @@ ku:
     cookies_on_govuk:
     essential_explanation:
     explanation:
+    explanation_choice:
     explanation_html:
+    explanation_link_text:
     four_types:
     google_collection:
     google_info:
@@ -126,6 +129,7 @@ ku:
     save_changes:
     services:
     services_additional:
+    services_external:
     third_parties:
     types:
       campaigns:

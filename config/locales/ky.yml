@@ -94,6 +94,7 @@ ky:
     email: Электрондук кат
   continue: Улантуу
   cookies:
+    aggregate-usage:
     always_on:
     clicks:
     confirmation_message:
@@ -103,7 +104,9 @@ ky:
     cookies_on_govuk:
     essential_explanation:
     explanation:
+    explanation_choice:
     explanation_html:
+    explanation_link_text:
     four_types:
     google_collection:
     google_info:
@@ -126,6 +129,7 @@ ky:
     save_changes:
     services:
     services_additional:
+    services_external:
     third_parties:
     types:
       campaigns:

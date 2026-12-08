@@ -26,7 +26,7 @@ class FindLocalCouncilController < ContentItemsController
       render :multiple_authorities
     end
   rescue LocationError => e
-    @location_error = e
+    @error_message = I18n.t(e.message, **e.message_args)
     @postcode = params[:postcode]
     render :index
   end

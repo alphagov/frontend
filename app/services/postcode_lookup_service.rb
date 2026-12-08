@@ -12,7 +12,7 @@ class PostcodeLookupService
     @results = response["results"] || []
     @results.delete_if { it["local_custodian_code"] == ORDNANCE_SURVEY_CUSTODIAN_CODE }
 
-    raise LocationError, "noLaMatch" if @results.empty?
+    raise Postcode::NoResultsPostcodeError if @results.empty?
   rescue GdsApi::HTTPNotFound => e
     error_body = JSON.parse(e.http_body)
     raise Postcode::CrownDependencyPostcodeError if error_body["postcode_category"] == "CROWN_DEPENDENCY"

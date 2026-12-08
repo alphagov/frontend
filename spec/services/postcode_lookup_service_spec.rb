@@ -36,6 +36,20 @@ RSpec.describe PostcodeLookupService do
         expect { postcode_lookup }.to raise_error(Postcode::CrownDependencyPostcodeError)
       end
     end
+
+    context "when there are no valid results (excludes Ordnance Survey LCC)" do
+      let(:api_response) do
+        {
+          "results" => [
+            { "latitude" => 51.0, "longitude" => -0.1, "address" => "lamp-post", "local_custodian_code" => 7655 },
+          ],
+        }
+      end
+
+      it "raises a NoResultsPostcodeError error" do
+        expect { postcode_lookup }.to raise_error(Postcode::NoResultsPostcodeError)
+      end
+    end
   end
 
   describe "#addresses" do

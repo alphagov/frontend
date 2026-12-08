@@ -431,7 +431,7 @@ RSpec.describe "FindLocalCouncil" do
         end
 
         it "shows an error message" do
-          expect(page).to have_text("We couldn't find a council for this postcode.")
+          expect(page).to have_text("There are no results for this postcode.")
         end
       end
     end

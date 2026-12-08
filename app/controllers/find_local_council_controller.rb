@@ -29,6 +29,10 @@ class FindLocalCouncilController < ContentItemsController
     @error_message = I18n.t(e.message, **e.message_args)
     @postcode = params[:postcode]
     render :index
+  rescue Postcode::PostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
+    @postcode = params[:postcode]
+    render :index
   end
 
   def multiple_authorities

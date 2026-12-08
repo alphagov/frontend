@@ -289,6 +289,33 @@ RSpec.describe "FindLocalCouncil" do
         end
       end
 
+      context "with a crown depedency postcode" do
+        let(:postcode) { "JE1 1AA" }
+
+        before do
+          stub_request(:get, "#{Plek.find('locations-api')}/v1/locations?postcode=#{postcode}")
+          .to_return(body: { postcode_category: "CROWN_DEPENDENCY" }.to_json, status: 404)
+
+          visit "/find-local-council"
+          fill_in("postcode", with: postcode)
+          click_on("Find")
+        end
+
+        it "remains on the find your local council page" do
+          expect(page).to have_current_path("/find-local-council", ignore_query: true)
+          expect(page).to have_text("Find your local council")
+          expect(page).to have_text("Find the website for your local council.")
+        end
+
+        it "adds \"Error:\" to the beginning of the page title" do
+          expect(page).to have_css("title", text: "Error: Find your local council - GOV.UK", visible: :hidden)
+        end
+
+        it "shows an error message" do
+          expect(page).to have_text("This finder does not have results for councils in Isle of Man, Jersey or Guernsey.")
+        end
+      end
+
       context "when multiple authorities (5 or less) are found" do
         before do
           stub_locations_api_has_location(

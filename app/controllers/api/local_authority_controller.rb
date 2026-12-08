@@ -14,6 +14,8 @@ module Api
     rescue LocationError => e
       status = e.postcode_error == "invalidPostcodeFormat" ? :bad_request : :not_found
       render json: { errors: { postcode: [I18n.t(e.message)] } }, status:
+    rescue Postcode::PostcodeError => e
+      render json: { errors: { postcode: [PostcodeErrorPresenter.new(e).error_string] } }, status: :not_found
     end
 
     def show

@@ -13,6 +13,16 @@ RSpec.describe PostcodeLookupService do
 
   before { allow(Frontend).to receive(:locations_api).and_return(locations_api) }
 
+  describe "<initialization>" do
+    context "when the postcode is blank" do
+      subject(:postcode_lookup) { described_class.new("") }
+
+      it "raises a LocationError" do
+        expect { postcode_lookup }.to raise_error(LocationError)
+      end
+    end
+  end
+
   describe "#addresses" do
     it "returns a map of discovered addresses with custodian codes in openstructs, except the ordnance survey one" do
       addresses = postcode_lookup.addresses

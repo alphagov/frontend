@@ -17,7 +17,12 @@
 # copies or substantial portions of the Software.
 
 class Postcode
-  class InvalidPostcodeError < StandardError; end
+  class PostcodeError < StandardError; end
+
+  class CrownDependencyPostcodeError < PostcodeError; end
+  class InvalidPostcodeError < PostcodeError; end
+  class NoResultsPostcodeError < PostcodeError; end
+  class NotFoundPostcodeError < PostcodeError; end
 
   GEOGRAPHIC_POSTCODE_PATTERN = /
     \A ( [A-PR-UWYZ01][A-HJ-Z0]? )     # area

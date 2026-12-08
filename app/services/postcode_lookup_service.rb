@@ -7,13 +7,16 @@ class PostcodeLookupService
 
   def initialize(postcode)
     @postcode = Postcode.new(postcode)
-
     response = Frontend.locations_api.results_for_postcode(@postcode.to_s)
+
     @results = response["results"] || []
     @results.delete_if { it["local_custodian_code"] == ORDNANCE_SURVEY_CUSTODIAN_CODE }
 
     raise LocationError, "noLaMatch" if @results.empty?
-  rescue GdsApi::HTTPNotFound
+  rescue GdsApi::HTTPNotFound => e
+    error_body = JSON.parse(e.http_body)
+    raise Postcode::CrownDependencyPostcodeError if error_body["postcode_category"] == "CROWN_DEPENDENCY"
+
     raise LocationError, "noLaMatch"
   rescue GdsApi::HTTPClientError, Postcode::InvalidPostcodeError
     raise LocationError, "invalidPostcodeFormat"

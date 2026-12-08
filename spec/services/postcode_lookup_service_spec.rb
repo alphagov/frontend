@@ -21,6 +21,21 @@ RSpec.describe PostcodeLookupService do
         expect { postcode_lookup }.to raise_error(LocationError)
       end
     end
+
+    context "when the api returns a crown dependency flag" do
+      before { allow(locations_api).to receive(:results_for_postcode).with(any_args).and_raise(GdsApi::HTTPNotFound.new(404, nil, nil, api_response.to_json)) }
+
+      let(:api_response) do
+        {
+          "errors" => { "postcode" => ["No results found for given postcode"] },
+          "postcode_category" => "CROWN_DEPENDENCY",
+        }
+      end
+
+      it "raises a CrownDependencyPostcodeError error" do
+        expect { postcode_lookup }.to raise_error(Postcode::CrownDependencyPostcodeError)
+      end
+    end
   end
 
   describe "#addresses" do

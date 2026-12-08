@@ -1,4 +1,4 @@
-RSpec.describe PostcodeLookup do
+RSpec.describe PostcodeLookupService do
   include GdsApi::TestHelpers::LocationsApi
 
   subject(:postcode_lookup) { described_class.new(postcode) }

@@ -1,6 +1,6 @@
 require "ostruct"
 
-class PostcodeLookup
+class PostcodeLookupService
   ORDNANCE_SURVEY_CUSTODIAN_CODE = 7655
 
   attr_reader :postcode

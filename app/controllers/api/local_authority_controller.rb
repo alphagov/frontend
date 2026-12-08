@@ -2,7 +2,7 @@
 module Api
   class LocalAuthorityController < ActionController::Base
     def index
-      postcode_lookup = PostcodeLookup.new(params[:postcode])
+      postcode_lookup = PostcodeLookupService.new(params[:postcode])
 
       if postcode_lookup.local_custodian_codes.count == 1
         local_authority = LocalAuthority.from_local_custodian_code(postcode_lookup.local_custodian_codes.first)

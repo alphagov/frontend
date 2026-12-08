@@ -14,10 +14,12 @@ class PostcodeLookupService
 
     raise Postcode::NoResultsPostcodeError if @results.empty?
   rescue GdsApi::HTTPNotFound => e
-    error_body = JSON.parse(e.http_body)
-    raise Postcode::CrownDependencyPostcodeError if error_body["postcode_category"] == "CROWN_DEPENDENCY"
+    if e.http_body
+      error_body = JSON.parse(e.http_body)
+      raise Postcode::CrownDependencyPostcodeError if error_body["postcode_category"] == "CROWN_DEPENDENCY"
+    end
 
-    raise LocationError, "noLaMatch"
+    raise Postcode::NotFoundPostcodeError
   rescue GdsApi::HTTPClientError, Postcode::InvalidPostcodeError
     raise LocationError, "invalidPostcodeFormat"
   end

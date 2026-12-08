@@ -50,6 +50,14 @@ RSpec.describe PostcodeLookupService do
         expect { postcode_lookup }.to raise_error(Postcode::NoResultsPostcodeError)
       end
     end
+
+    context "when the api returns a not found" do
+      before { allow(locations_api).to receive(:results_for_postcode).with(any_args).and_raise(GdsApi::HTTPNotFound.new(404)) }
+
+      it "raises a NotFoundPostcodeError error" do
+        expect { postcode_lookup }.to raise_error(Postcode::NotFoundPostcodeError)
+      end
+    end
   end
 
   describe "#addresses" do

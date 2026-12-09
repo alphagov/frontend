@@ -1,5 +1,4 @@
 <%
-  type ||= nil
   is_updates_page ||= false
 %>
 <%= render "govuk_publishing_components/components/inverse_header", {
@@ -15,7 +14,7 @@
     <div class='govuk-grid-column-two-thirds'>
       <%= render "govuk_publishing_components/components/heading", {
         text: content_item.title || "Title Missing",
-        context: type,
+        context: (I18n.t("formats.manuals.hmrc_manual_type") if @presenter.is_hmrc_manual),
         font_size: "l",
         inverse: true,
         id: "manual-title",

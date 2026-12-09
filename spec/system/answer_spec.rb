@@ -81,7 +81,7 @@ RSpec.describe "Answer" do
         visit "/set-up-business"
 
         expect(page).to have_css(
-          "h2#limited-companies + p + .app-c-set-up-business-video + h2##{comparison_id}",
+          "h2#limited-companies + p + h2 + .app-c-set-up-business-video + h2##{comparison_id}",
         )
 
         within(".app-c-set-up-business-video") do

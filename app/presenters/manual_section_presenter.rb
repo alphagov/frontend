@@ -1,4 +1,4 @@
-class ManualSectionPresenter < ContentItemPresenter
+class ManualSectionPresenter < ManualPresenter
   include ManualMetadata
 
   MOJ_ORGANISATION_CONTENT_ID = "dcc907d6-433c-42df-9ffb-d9c68be5dc4d".freeze

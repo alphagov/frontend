@@ -1,4 +1,4 @@
-class HmrcManualSectionPresenter < ContentItemPresenter
+class HmrcManualSectionPresenter < ManualPresenter
   include ManualMetadata
 
   def breadcrumbs

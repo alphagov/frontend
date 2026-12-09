@@ -1,11 +1,10 @@
 <%
-  green_background ||= false
   type ||= nil
   is_updates_page ||= false
 %>
 <%= render "govuk_publishing_components/components/inverse_header", {
   html_publication_header: true,
-  hmrc_header: green_background,
+  hmrc_header: @presenter.is_hmrc_manual,
   padding_top: 6,
   margin_bottom: 0,
   aria: {

@@ -1,4 +1,4 @@
-class ManualUpdatesPresenter < ContentItemPresenter
+class ManualUpdatesPresenter < ManualPresenter
   include ActionView::Helpers
   include ActionView::Context
   include ManualMetadata

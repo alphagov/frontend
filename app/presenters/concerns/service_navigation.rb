@@ -5,7 +5,7 @@ module ServiceNavigation
       {
         active: content_item.base_path == ordered_navigation_item.base_path,
         href: ordered_navigation_item.base_path,
-        text: content_item.base_path == ordered_navigation_item.base_path ? "#{ordered_navigation_item.title} home" : ordered_navigation_item.title,
+        text: ordered_navigation_item.document_type == "mini_site_landing" ? "#{ordered_navigation_item.title} home" : ordered_navigation_item.title,
       }
     end
   end

@@ -42,7 +42,7 @@ RSpec.describe "Manual" do
 
       it "renders the manual updates template" do
         get updates_path
-        expect(response).to render_template("manual_updates")
+        expect(response).to render_template("updates")
       end
     end
   end

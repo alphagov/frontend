@@ -4,11 +4,11 @@ class HmrcManualController < ContentItemsController
   layout "manual"
 
   def show
-    @presenter = HmrcManualPresenter.new(content_item)
+    @presenter = ManualPresenter.new(content_item)
   end
 
   def updates
-    @presenter = HmrcManualUpdatesPresenter.new(content_item)
+    @presenter = ManualUpdatesPresenter.new(content_item)
   end
 
   def section

@@ -14,7 +14,7 @@ class FindLocalCouncilController < ContentItemsController
   def find
     @content_item_presenter = FindLocalCouncilPresenter.new(content_item)
     # get location info, raising a LocationError if there's a problem
-    postcode_lookup = PostcodeLookup.new(params[:postcode])
+    postcode_lookup = PostcodeLookupService.new(params[:postcode])
 
     if postcode_lookup.local_custodian_codes.count == 1
       # if location simple, look up authority details and redirect there.
@@ -25,7 +25,11 @@ class FindLocalCouncilController < ContentItemsController
       render :choose_address
     end
   rescue LocationError => e
-    @location_error = e
+    @error_message = I18n.t(e.message, **e.message_args)
+    @postcode = params[:postcode]
+    render :index
+  rescue Postcode::PostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
     @postcode = params[:postcode]
     render :index
   end

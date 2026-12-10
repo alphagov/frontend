@@ -248,7 +248,7 @@ RSpec.describe "FindLocalCouncil" do
         end
 
         it "shows an error message" do
-          expect(page).to have_text("This isn't a valid postcode")
+          expect(page).to have_text("Enter a valid postcode")
         end
 
         it "re-populates the invalid input" do
@@ -261,7 +261,7 @@ RSpec.describe "FindLocalCouncil" do
           expected_data_module = "ga4-auto-tracker"
           ga4_error_attribute = page_error["data-ga4-auto"]
           error_type = JSON.parse(ga4_error_attribute)
-          ga4_expected_object = "{\"event_name\":\"form_error\",\"action\":\"error\",\"type\":\"#{error_type['type']}\",\"text\":\"This isn't a valid postcode.\",\"section\":\"Enter a postcode\",\"tool_name\":\"Find your local council\"}"
+          ga4_expected_object = "{\"event_name\":\"form_error\",\"action\":\"error\",\"type\":\"#{error_type['type']}\",\"text\":\"Enter a valid postcode.\",\"section\":\"Enter a postcode\",\"tool_name\":\"Find your local council\"}"
           expect(data_module).to include(expected_data_module)
           expect(ga4_error_attribute).to eq(ga4_expected_object)
         end
@@ -285,7 +285,34 @@ RSpec.describe "FindLocalCouncil" do
         end
 
         it "shows an error message" do
-          expect(page).to have_text("This isn't a valid postcode")
+          expect(page).to have_text("Enter a valid postcode")
+        end
+      end
+
+      context "with a crown depedency postcode" do
+        let(:postcode) { "JE1 1AA" }
+
+        before do
+          stub_request(:get, "#{Plek.find('locations-api')}/v1/locations?postcode=#{postcode}")
+          .to_return(body: { postcode_category: "CROWN_DEPENDENCY" }.to_json, status: 404)
+
+          visit "/find-local-council"
+          fill_in("postcode", with: postcode)
+          click_on("Find")
+        end
+
+        it "remains on the find your local council page" do
+          expect(page).to have_current_path("/find-local-council", ignore_query: true)
+          expect(page).to have_text("Find your local council")
+          expect(page).to have_text("Find the website for your local council.")
+        end
+
+        it "adds \"Error:\" to the beginning of the page title" do
+          expect(page).to have_css("title", text: "Error: Find your local council - GOV.UK", visible: :hidden)
+        end
+
+        it "shows an error message" do
+          expect(page).to have_text("This finder does not have results for councils in Isle of Man, Jersey or Guernsey.")
         end
       end
 
@@ -404,7 +431,7 @@ RSpec.describe "FindLocalCouncil" do
         end
 
         it "shows an error message" do
-          expect(page).to have_text("We couldn't find a council for this postcode.")
+          expect(page).to have_text("There are no results for this postcode.")
         end
       end
     end

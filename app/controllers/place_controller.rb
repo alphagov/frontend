@@ -17,7 +17,10 @@ class PlaceController < ContentItemsController
 
   def find
     @content_item_presenter = PlacePresenter.new(content_item)
-    @location_error = location_error
+    location_err = location_error
+    if location_err
+      @error_message = I18n.t(location_err.message, **location_err.message_args)
+    end
 
     if postcode_provided? && places_manager_response.addresses_returned?
       @options = places_manager_response.addresses.each.map do |address|
@@ -34,8 +37,8 @@ class PlaceController < ContentItemsController
     end
 
     render :show, locals: { results_anchor: "results" }
-  rescue Postcode::InvalidPostcodeError
-    @location_error = LocationError.new(INVALID_POSTCODE)
+  rescue Postcode::InvalidPostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
     @postcode = params[:postcode]
     render :show, locals: { results_anchor: "results" }
   end

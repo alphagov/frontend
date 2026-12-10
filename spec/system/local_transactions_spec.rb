@@ -300,7 +300,7 @@ RSpec.describe "LocalTransactions" do
       end
 
       it "shows an error message" do
-        expect(page).to have_text(I18n.t("formats.local_transaction.invalid_postcode"))
+        expect(page).to have_text(I18n.t("postcode_lookup.invalid"))
       end
 
       it "shows the transaction information" do
@@ -324,7 +324,7 @@ RSpec.describe "LocalTransactions" do
       end
 
       it "shows an error message" do
-        expect(page).to have_text(I18n.t("formats.local_transaction.invalid_postcode"))
+        expect(page).to have_text("Enter a valid postcode.")
       end
 
       it "prefixes 'Error: ' to the page title tag" do

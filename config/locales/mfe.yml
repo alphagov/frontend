@@ -871,6 +871,12 @@ mfe:
   national_statistics:
     logo_alt_text:
   'no': Non
+  postcode_lookup:
+    crown_dependency:
+    invalid:
+    no_results:
+    not_recognised:
+    retired:
   roadmap:
     actions_section:
       heading:

@@ -18,7 +18,7 @@
 <% end %>
 <% unless Rails.application.config.maintenance_mode %>
   <%= tag.div class: css_classes do %>
-    <% if @location_error %>
+    <% if @error_message %>
       <%= render "govuk_publishing_components/components/error_summary", {
         id: results_anchor,
         title: t("formats.local_transaction.error_summary_title"),
@@ -28,14 +28,14 @@
             event_name: "form_error",
             action: "error",
             type: ga4_type,
-            text: t(@location_error.message, **@location_error.message_args, locale: :en),
+            text: @error_message,
             section: ga4_section,
             tool_name: publication_title ||= nil,
           }.to_json,
         },
         items: [
           {
-            text: t(@location_error.message, **@location_error.message_args),
+            text: @error_message,
             href: "#postcode",
           },
         ],
@@ -70,9 +70,9 @@
         name: "postcode",
         id: "postcode",
         hint: t("formats.local_transaction.postcode_hint"),
-        invalid: @location_error,
+        invalid: @error_message,
         autocomplete: "postal-code",
-        error_message: (t(@location_error.message, **@location_error.message_args) if @location_error),
+        error_message: @error_message,
       } %>
 
       <%= render "govuk_publishing_components/components/button",

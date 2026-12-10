@@ -1,4 +1,4 @@
-<% content_for :title do %><%= "Error: " if @location_error %>Find your local council - GOV.UK<% end %>
+<% content_for :title do %><%= "Error: " if @error_message %>Find your local council - GOV.UK<% end %>
 <% content_for :head do %>
   <% if content_item.description.present? %>
     <meta name="description" content="<%= content_item.description %>">
@@ -16,7 +16,7 @@
       format: "service",
       publication_format: "find_local_council",
       postcode: @postcode,
-      margin_top: @location_error ? 5 : 0,
+      margin_top: @error_message ? 5 : 0,
       publication_title: t("formats.local_transaction.find_council", locale: :en),
   } %>
 <% end %>

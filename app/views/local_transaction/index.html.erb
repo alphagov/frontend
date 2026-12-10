@@ -27,7 +27,7 @@
              format: "service",
              publication_format: "local_transaction",
              postcode: @postcode,
-             margin_top: @location_error ? 5 : 0,
+             margin_top: @error_message ? 5 : 0,
              publication_title: content_item.title,
              go_button_text: content_item.cta_text.presence,
            } %>

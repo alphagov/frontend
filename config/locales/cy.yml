@@ -1204,6 +1204,12 @@ cy:
   national_statistics:
     logo_alt_text: Ystadegau swyddogol achrededig
   'no': Na
+  postcode_lookup:
+    crown_dependency:
+    invalid:
+    no_results:
+    not_recognised:
+    retired:
   roadmap:
     actions_section:
       heading: Beth rydyn ni'n gweithio arno

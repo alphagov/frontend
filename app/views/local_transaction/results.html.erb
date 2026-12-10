@@ -64,16 +64,14 @@
         <p class="govuk-body">
           <%= t("formats.local_transaction.unknown_service") %>
         </p>
-        <div class="local-authority-result">
-          <p id="get-started" class="get-started group">
-            <%= render "govuk_publishing_components/components/button", {
-              text: t("formats.local_transaction.local_authority_website", local_authority_name: @local_authority.name),
-              rel: "external",
-              margin_bottom: true,
-              href: @local_authority.url,
-            } %>
-          </p>
-        </div>
+        <p id="get-started" class="get-started group">
+          <%= render "govuk_publishing_components/components/button", {
+            text: t("formats.local_transaction.local_authority_website", local_authority_name: @local_authority.name),
+            rel: "external",
+            margin_bottom: true,
+            href: @local_authority.url,
+          } %>
+        </p>
       <% else %>
         <%= render partial: "no_local_authority_url" %>
       <% end %>

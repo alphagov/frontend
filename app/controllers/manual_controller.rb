@@ -7,7 +7,7 @@ class ManualController < ContentItemsController
     @presenter = ManualPresenter.new(content_item)
   end
 
-  def manual_updates
+  def updates
     @presenter = ManualUpdatesPresenter.new(content_item)
   end
 

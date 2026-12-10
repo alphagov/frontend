@@ -1,2 +1,0 @@
-class HmrcManualUpdatesPresenter < ManualUpdatesPresenter
-end

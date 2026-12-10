@@ -2,6 +2,7 @@
 
 <%= content_for :head do %>
   <%= render("layouts/head") %>
+  <%= stylesheet_link_tag "views/_manual", media: "all" %>
 <% end %>
 
 <%= render "govuk_publishing_components/components/layout_for_public", layout_for_public_options(title: page_title) do %>

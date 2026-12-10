@@ -71,7 +71,7 @@ RSpec.describe "Manual Section" do
         end
 
         it "renders without accordions" do
-          within "#manuals-frontend" do
+          within "main" do
             expect(page.all("h2").count).to eq 7
             expect(page.first("h2").text).to eq("Designing content, not creating copy")
           end

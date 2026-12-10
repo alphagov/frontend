@@ -1,11 +1,9 @@
 <%
-  green_background ||= false
-  type ||= nil
   is_updates_page ||= false
 %>
 <%= render "govuk_publishing_components/components/inverse_header", {
   html_publication_header: true,
-  hmrc_header: green_background,
+  hmrc_header: @presenter.is_hmrc_manual,
   padding_top: 6,
   margin_bottom: 0,
   aria: {
@@ -16,7 +14,7 @@
     <div class='govuk-grid-column-two-thirds'>
       <%= render "govuk_publishing_components/components/heading", {
         text: content_item.title || "Title Missing",
-        context: type,
+        context: (I18n.t("formats.manuals.hmrc_manual_type") if @presenter.is_hmrc_manual),
         font_size: "l",
         inverse: true,
         id: "manual-title",
@@ -32,30 +30,28 @@
         inverse_compress: true,
       } %>
 
-      <div class="in-manual-search">
-        <%
-          form_data = {
-            module: "ga4-form-tracker",
-            ga4_form_no_answer_undefined: "",
-            ga4_form_include_text: "",
-            ga4_form: {
-              event_name: "search",
-              type: "content",
-              section: content_item.title,
-              action: "search",
-              url: "/search/all",
-            },
-          }
-        %>
-        <%= content_tag("form", action: "/search/all", data: form_data) do %>
-          <input type='hidden' name="manual[]" value="<%= content_item.base_path %>">
-          <%= render "govuk_publishing_components/components/search", {
-            on_govuk_blue: true,
-            label_text: t("formats.manuals.search_this_manual"),
-            margin_bottom: 0,
-          } %>
-        <% end %>
-      </div>
+      <%
+        form_data = {
+          module: "ga4-form-tracker",
+          ga4_form_no_answer_undefined: "",
+          ga4_form_include_text: "",
+          ga4_form: {
+            event_name: "search",
+            type: "content",
+            section: content_item.title,
+            action: "search",
+            url: "/search/all",
+          },
+        }
+      %>
+      <%= content_tag("form", action: "/search/all", data: form_data) do %>
+        <input type='hidden' name="manual[]" value="<%= content_item.base_path %>">
+        <%= render "govuk_publishing_components/components/search", {
+          on_govuk_blue: true,
+          label_text: t("formats.manuals.search_this_manual"),
+          margin_bottom: 0,
+        } %>
+      <% end %>
     </div>
   </div>
 <% end %>

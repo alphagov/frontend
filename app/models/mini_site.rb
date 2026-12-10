@@ -1,5 +1,6 @@
 class MiniSite < ContentItem
   include EmphasisedOrganisations
+  include NationalApplicability
 
   def featured_items
     (details["ordered_featured_documents"] || []).map do |i|

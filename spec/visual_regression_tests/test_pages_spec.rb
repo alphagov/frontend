@@ -15,6 +15,21 @@ RSpec.describe "Visual regression tests", :visual_regression do
       Capybara.default_max_wait_time = 2
     end
 
+    it "takes a screenshot of app components", :js do
+      # This code iterates through the .yml files in the component docs to extract the name of the component.
+      path = Pathname.new("app/views/components/docs")
+      d = Dir.new(path)
+      d.sort.each do |component|
+        next if [".", ".."].include?(component) # Listing files in a directory also lists "." and "..", so skip over them.
+
+        component = component.gsub(".yml", "")
+
+        visit("/component-guide/#{component}/preview")
+        puts("Taking a screenshot of '/component-guide/#{component}/preview'")
+        page.percy_snapshot(component)
+      end
+    end
+
     it "takes a screenshot of a subset of pages" do
       # This code iterates through each folder in `alphagov/publishing-api/content_schemas/examples/`, grabs each content item, and then visits that content item and takes a screenshot.
 

@@ -1,5 +1,6 @@
 class AnswerController < ContentItemsController
   include Cacheable
+  include SetUpBusinessVideoAbTestable
 
   layout "header_content_sidebar"
 

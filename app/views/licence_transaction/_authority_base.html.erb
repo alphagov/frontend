@@ -1,4 +1,4 @@
-<% content_for :title, "Error: #{page_title(content_item)}" if @location_error %>
+<% content_for :title, "Error: #{page_title(content_item)}" if @error_message %>
 <% content_for :head do %>
   <meta name="robots" content="noindex">
   <% if content_item.description.present? %>

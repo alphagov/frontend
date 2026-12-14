@@ -1,4 +1,4 @@
-<% content_for :title, "Error: #{page_title(content_item)}" if @location_error %>
+<% content_for :title, "Error: #{page_title(content_item)}" if @error_message %>
 <% content_for :title, "#{content_item.title}: #{t('formats.local_transaction.select_address').downcase} - GOV.UK" %>
 
 <% content_for :header do %>

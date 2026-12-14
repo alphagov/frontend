@@ -17,17 +17,20 @@ class ElectoralController < ContentItemsController
     @presenter = ElectoralPresenter.new(elections_api.body)
 
     render @presenter.show_picker? ? :address_picker : :results
-  rescue Postcode::InvalidPostcodeError
-    @location_error = LocationError.new("invalidPostcodeFormat")
+  rescue Postcode::InvalidPostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
     render :index
   rescue Uprn::InvalidUprnError
-    @location_error = LocationError.new("invalidUprnFormat")
+    location_error = LocationError.new("invalidUprnFormat")
+    @error_message = I18n.t(location_error.message, **location_error.message_args)
     render :index
   rescue RestClient::BadRequest
-    @location_error = LocationError.new(@postcode.present? ? "invalidPostcodeFormat" : "invalidUprnFormat")
+    location_error = LocationError.new(@postcode.present? ? "invalidPostcodeFormat" : "invalidUprnFormat")
+    @error_message = I18n.t(location_error.message, **location_error.message_args)
     render :index
   rescue RestClient::NotFound
-    @location_error = LocationError.new(@postcode.present? ? "validPostcodeNoElectionsMatch" : "validUprnNoElectionsMatch")
+    location_error = LocationError.new(@postcode.present? ? "validPostcodeNoElectionsMatch" : "validUprnNoElectionsMatch")
+    @error_message = I18n.t(location_error.message, **location_error.message_args)
     render :index
   end
 

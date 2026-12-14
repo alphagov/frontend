@@ -3,7 +3,7 @@ class LocationError < StandardError
     "noLaMatch" => "formats.local_transaction.no_local_authority",
     "fullPostcodeNoLocationsApiMatch" => "formats.local_transaction.valid_postcode_no_match",
     "validPostcodeNoLocation" => "formats.find_my_nearest.valid_postcode_no_locations",
-    "invalidPostcodeFormat" => "formats.local_transaction.invalid_postcode",
+    "invalidPostcodeFormat" => "postcode_lookup.invalid",
     "invalidUprnFormat" => "formats.local_transaction.invalid_uprn",
     "validPostcodeNoElectionsMatch" => "formats.local_transaction.valid_postcode_no_match",
     "validUprnNoElectionsMatch" => "formats.local_transaction.valid_uprn_no_match",
@@ -15,7 +15,7 @@ class LocationError < StandardError
     @postcode_error = postcode_error
     @message_args = message_args
 
-    @message = MESSAGES[postcode_error] || "formats.local_transaction.invalid_postcode"
+    @message = MESSAGES[postcode_error] || "postcode_lookup.invalid"
 
     super(@message)
   end

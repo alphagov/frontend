@@ -1019,6 +1019,12 @@ en:
   national_statistics:
     logo_alt_text: Accredited official statistics
   'no': 'No'
+  postcode_lookup:
+    crown_dependency: This finder does not have results for councils in Isle of Man, Jersey or Guernsey.
+    invalid: Enter a valid postcode.
+    no_results: There are no results for this postcode.
+    not_recognised: Enter a valid postcode. This finder may not have results for new postcodes.
+    retired: There are no results for this postcode. You can check the address on Royal Mail's postcode finder.
   roadmap:
     actions_section:
       heading: What we’re working on

@@ -1,4 +1,4 @@
-<% content_for :title, "Error: #{page_title(content_item)}" if @location_error %>
+<% content_for :title, "Error: #{page_title(content_item)}" if @error_message %>
 <% content_for :head do %>
   <% if content_item.description.present? %>
     <meta name="description" content="<%= content_item.description %>">
@@ -19,7 +19,7 @@
                   format: "licence",
                   publication_format: "licence",
                   postcode: @postcode,
-                margin_top: @location_error ? 5 : 0,
+                margin_top: @error_message ? 5 : 0,
                 publication_title: content_item.title,
                 } %>
 

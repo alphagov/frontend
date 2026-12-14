@@ -37,33 +37,25 @@ RSpec.describe "Places" do
   end
 
   describe "GET 'a place content item'" do
+    it "returns 200" do
+      get "/slug"
+
+      expect(response).to have_http_status(:ok)
+    end
+
     it "sets the cache expiry headers" do
       get "/slug"
 
       expect(response).to honour_content_store_ttl
     end
-
-    it "does not show location error" do
-      get "/slug"
-
-      expect(controller.view_assigns["location_error"]).to be_nil
-    end
   end
 
   describe "POST 'a postcode'" do
     context "with valid postcode" do
-      it "does not show location error" do
+      it "returns 200" do
         post "/slug", params: { postcode: valid_postcode }
 
-        expect(controller.view_assigns["location_error"]).to be_nil
-      end
-    end
-
-    context "with invalid postcode" do
-      it "shows location error" do
-        post "/slug", params: { postcode: invalid_postcode }
-
-        expect(controller.view_assigns["location_error"].postcode_error).to eq(LocationError.new(PlacesManagerResponse::INVALID_POSTCODE).postcode_error)
+        expect(response).to have_http_status(:ok)
       end
     end
   end

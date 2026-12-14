@@ -12,8 +12,9 @@ class LocalTransactionController < ContentItemsController
   def index; end
 
   def find
-    @location_error = location_error
-    if @location_error
+    location_err = location_error
+    if location_err
+      @error_message = I18n.t(location_err.message, **location_err.message_args)
       @postcode = params[:postcode]
       return render :index
     end
@@ -25,8 +26,8 @@ class LocalTransactionController < ContentItemsController
     @change_path = local_transaction_search_path(slug: params[:slug])
     @onward_path = local_transaction_multiple_authorities_path(slug: params[:slug])
     render :multiple_authorities
-  rescue Postcode::InvalidPostcodeError
-    @location_error = LocationError.new(INVALID_POSTCODE)
+  rescue Postcode::InvalidPostcodeError => e
+    @error_message = PostcodeErrorPresenter.new(e).error_string
     @postcode = params[:postcode]
     render :index
   end

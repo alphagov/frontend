@@ -153,7 +153,7 @@ RSpec.describe "Local Transactions" do
 
       it "responds successfully with an error message" do
         expect(response).to have_http_status(:ok)
-        expect(response.body).to match(ERB::Util.html_escape(I18n.t!("formats.local_transaction.invalid_postcode")))
+        expect(response.body).to match(ERB::Util.html_escape(I18n.t!("postcode_lookup.invalid")))
       end
     end
 

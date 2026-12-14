@@ -1,0 +1,7 @@
+@use "govuk_publishing_components/base" as *;
+
+.app-c-set-up-business-video {
+  .gem-c-govspeak__youtube-video {
+    margin-bottom: govuk-spacing(2);
+  }
+}

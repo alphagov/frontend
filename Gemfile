@@ -49,7 +49,7 @@ group :test do
   gem "rails-controller-testing"
   gem "rspec", require: false
   gem "rspec-rails"
-  gem "selenium-webdriver", "~> 4.54"
+  gem "selenium-webdriver", "~> 4.55"
   gem "simplecov"
   gem "timecop"
   gem "webmock"

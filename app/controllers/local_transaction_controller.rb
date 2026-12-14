@@ -9,9 +9,14 @@ class LocalTransactionController < ContentItemsController
   NO_LOCATIONS_API_MATCH = "fullPostcodeNoLocationsApiMatch".freeze
   NO_MATCHING_AUTHORITY = "noLaMatch".freeze
 
-  def index; end
+  layout "header_content_sidebar"
+
+  def index
+    @content_item_presenter = LocalTransactionPresenter.new(@content_item)
+  end
 
   def find
+    @content_item_presenter = LocalTransactionPresenter.new(@content_item)
     @location_error = location_error
     if @location_error
       @postcode = params[:postcode]
@@ -36,6 +41,7 @@ class LocalTransactionController < ContentItemsController
   end
 
   def results
+    @content_item_presenter = LocalTransactionPresenter.new(@content_item)
     @interaction_details = interaction_details
     @local_authority = LocalAuthorityPresenter.new(@interaction_details["local_authority"])
     @country_name = @local_authority.country_name

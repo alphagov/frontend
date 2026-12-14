@@ -2,13 +2,16 @@
 <% content_for :head do %>
   <%= stylesheet_link_tag "views/_local-transaction", media: "all" %>
   <meta name="robots" content="noindex">
+  <% if content_item.description.present? %>
+    <meta name="description" content="<%= content_item.description %>">
+  <% end %>
 <% end %>
 
-<%= render layout: "shared/base_page", locals: {
-  title: content_item.title,
-  publication: content_item,
-  edition: @edition,
-} do %>
+<% content_for :header do %>
+  <%= render "shared/headers/page_title", options: content_item_presenter.page_title_options %>
+<% end %>
+
+<% content_for :content do %>
   <% if content_item.before_results.present? %>
       <section>
         <%= render "govuk_publishing_components/components/govspeak", {} do %>
@@ -61,21 +64,18 @@
         <p class="govuk-body">
           <%= t("formats.local_transaction.unknown_service") %>
         </p>
-        <div class="local-authority-result">
-          <p id="get-started" class="get-started group">
-            <%= render "govuk_publishing_components/components/button", {
-              text: t("formats.local_transaction.local_authority_website", local_authority_name: @local_authority.name),
-              rel: "external",
-              margin_bottom: true,
-              href: @local_authority.url,
-            } %>
-          </p>
-        </div>
+        <p id="get-started" class="get-started group">
+          <%= render "govuk_publishing_components/components/button", {
+            text: t("formats.local_transaction.local_authority_website", local_authority_name: @local_authority.name),
+            rel: "external",
+            margin_bottom: true,
+            href: @local_authority.url,
+          } %>
+        </p>
       <% else %>
         <%= render partial: "no_local_authority_url" %>
       <% end %>
     <% end %>
-
   </div>
 
   <p class="govuk-body govuk-!-margin-bottom-8">
@@ -84,16 +84,18 @@
 
   <% if content_item.after_results.present? %>
     <section>
-      <%= render "govuk_publishing_components/components/govspeak", {} do %>
+      <%= render "govuk_publishing_components/components/govspeak", { margin_bottom: 8 } do %>
         <%= raw content_item.after_results %>
       <% end %>
     </section>
   <% end %>
   <% if content_item.more_information.present? %>
     <section class="more">
-      <%= render "govuk_publishing_components/components/govspeak", {} do %>
+      <%= render "govuk_publishing_components/components/govspeak", { margin_bottom: 8 } do %>
         <%= raw content_item.more_information %>
       <% end %>
     </section>
   <% end %>
 <% end %>
+
+<%= render partial: "shared/header_content_sidebar_common" %>

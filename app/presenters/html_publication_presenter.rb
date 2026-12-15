@@ -1,4 +1,8 @@
 class HtmlPublicationPresenter < ContentItemPresenter
+  def use_contextual_components?
+    true
+  end
+
   def hide_from_search_engines?
     return false unless content_item.parent
 

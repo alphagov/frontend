@@ -620,32 +620,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@percy/cli-app@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-app@npm:1.33.1"
+"@percy/cli-app@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-app@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
-    "@percy/cli-exec": "npm:1.33.1"
-  checksum: 10/387ba941376bec6d9c1442e5252f23197b2cdb808ac936f1f6c80b1dd0b78c435e6ef6e897717cd3a33eb3455c6166107fcee8246c15fb7bbbe53aef4981f941
+    "@percy/cli-command": "npm:1.33.2"
+    "@percy/cli-exec": "npm:1.33.2"
+  checksum: 10/635a241a58ace7cd6e56d1c9fb349aa3f61b2e8cbeaec784513d7d7af830540dbff1186f009c01c43aeaaecdd8951e7958181b0ef39746b2f3fda3c9568e18d4
   languageName: node
   linkType: hard
 
-"@percy/cli-build@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-build@npm:1.33.1"
+"@percy/cli-build@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-build@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
-  checksum: 10/f1ea6441984ea73e3d021aeefe9d25cb44a493a192f977392940305be9a939d47bbc9850add8df4b8f9fabca8fd8c0c114290c547f775fbaeedd1fa0f11e99b6
+    "@percy/cli-command": "npm:1.33.2"
+  checksum: 10/4222042441dbbb04defa6ba47bdd6605d68900342d47ddd63c359226fb71708dfb3b023c0103925fe9524862822a1da43d6c57382bfe954a13abe2ad1fd009c0
   languageName: node
   linkType: hard
 
-"@percy/cli-command@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-command@npm:1.33.1"
+"@percy/cli-command@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-command@npm:1.33.2"
   dependencies:
-    "@percy/config": "npm:1.33.1"
-    "@percy/core": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
+    "@percy/config": "npm:1.33.2"
+    "@percy/core": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
     glob-to-regexp: "npm:^0.4.1"
     snyk-nodejs-lockfile-parser: "npm:2.10.4"
   dependenciesMeta:
@@ -653,147 +653,147 @@ __metadata:
       optional: true
   bin:
     percy-cli-readme: bin/readme.js
-  checksum: 10/f55003209763fc44efa38d53765d042abfd40442f2244e93c2df37afbb4b5b1b0bc0af3f5e5987c3c0a746e20074b2c2283a61e1d5246b3edb0c3de761a10cd9
+  checksum: 10/16c7a493af4cf1a8b825244ec12ff5ab1f6e6ba94860198f8c75f84534bd5ae8ef2d18587531efe236f9f45b13294ef2cbc6dce613b29c7023813006411c48c8
   languageName: node
   linkType: hard
 
-"@percy/cli-config@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-config@npm:1.33.1"
+"@percy/cli-config@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-config@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
-  checksum: 10/8fb5984110694557a3b0fb27fc6d9741843bd266f4f592e84eb00a7205a1b1bdee0d9b2b54f2c268792a67dfd354aca71fa029b8ff589e0a29ae4f12278d7bcc
+    "@percy/cli-command": "npm:1.33.2"
+  checksum: 10/816a4c2e910d0614dc94f3cb7707e345acfc5a9cf9ef453f18563996a8d1cda30c94a4601d02e25d9b7286c86a51bf3e3ff19136c50ea923b950bf55bff83081
   languageName: node
   linkType: hard
 
-"@percy/cli-doctor@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-doctor@npm:1.33.1"
+"@percy/cli-doctor@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-doctor@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
-    "@percy/client": "npm:1.33.1"
-    "@percy/config": "npm:1.33.1"
-    "@percy/core": "npm:1.33.1"
-    "@percy/env": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
-    "@percy/monitoring": "npm:1.33.1"
-    minimatch: "npm:^9.0.0"
+    "@percy/cli-command": "npm:1.33.2"
+    "@percy/client": "npm:1.33.2"
+    "@percy/config": "npm:1.33.2"
+    "@percy/core": "npm:1.33.2"
+    "@percy/env": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
+    "@percy/monitoring": "npm:1.33.2"
+    minimatch: "npm:^5.1.9"
     ws: "npm:^8.17.1"
-  checksum: 10/3dfa77ab290f70c29418b43eed1fb199cda8eb35f4641d337946f2e521f93f045fa24b236ac122d0a531051a8cd990c0613eb81c181ffe9ef378a2b6c72890fa
+  checksum: 10/1004f867dc9e30492c02492faf2cc436c4e26cdca2f20b4f902327264da9aab1dd47e9530e8db04b2eda179aacbe08943056d3fa202ad625bab1cfaf8b1b97c9
   languageName: node
   linkType: hard
 
-"@percy/cli-exec@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-exec@npm:1.33.1"
+"@percy/cli-exec@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-exec@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
+    "@percy/cli-command": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
     cross-spawn: "npm:^7.0.3"
     which: "npm:^2.0.2"
-  checksum: 10/6a46d1a2f1d05b80b68a9d439732ce9d9b98aa781f4ecfbf04f5d3104fda96ed54114eb88a544600251742a8d6985d21bf0e01e1b4c49d43f70725238e993591
+  checksum: 10/b44b440d25635c7d3cf6c4687140c13a07bd6e5813c19e20c085b90bf2d1b5fa7f477fa2459316e746c10268496a847cb3470d8a4f989fb7af423654276822aa
   languageName: node
   linkType: hard
 
-"@percy/cli-pdf@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-pdf@npm:1.33.1"
+"@percy/cli-pdf@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-pdf@npm:1.33.2"
   dependencies:
-    "@percy/logger": "npm:1.33.1"
+    "@percy/logger": "npm:1.33.2"
     pdfjs-dist: "npm:^4.2.67"
   dependenciesMeta:
     pdfjs-dist:
       optional: true
-  checksum: 10/16c1c9abd77c0506760865145258e4ecd6f37124033b7447ffe273bff7d49e35281dddc616c9ee06a3346f2c641bafdeb6fd0856d450e6753f262e52238f963a
+  checksum: 10/d3904ca52847cb8155d7c52f2b85af8b2d49a45892e92b009dccc592b83b754df2dcb5bdf4ace86170134dd04ff64bff475856ffd02aaf85b3f7fb6b4ed76230
   languageName: node
   linkType: hard
 
-"@percy/cli-snapshot@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-snapshot@npm:1.33.1"
+"@percy/cli-snapshot@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-snapshot@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
+    "@percy/cli-command": "npm:1.33.2"
     yaml: "npm:^2.0.0"
-  checksum: 10/96d8bab7cc347b2b181e4202300c5676607eba7bfd1c3822a86e79d434afbe25d8552ab04db51c64cd3fdda147cb2c42b8c0560a79cb3cbc15360d9e85f87079
+  checksum: 10/893ecdb53dee19b345a939739d325a7fc3081a5229212c122e59d0b8f781931d5d9ead80569ec620b1a8cfbfed093b1761c5df705290a7a187d5edd01a2829e5
   languageName: node
   linkType: hard
 
-"@percy/cli-upload@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli-upload@npm:1.33.1"
+"@percy/cli-upload@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli-upload@npm:1.33.2"
   dependencies:
-    "@percy/cli-command": "npm:1.33.1"
+    "@percy/cli-command": "npm:1.33.2"
     fast-glob: "npm:^3.2.11"
     probe-image-size: "npm:^7.3.0"
-  checksum: 10/0470d29ed29474238886c800bd30e042b203d302d988ab1b4143aee7387d8b0a8e5d6d2db46c71fc383e08b8fe775d90235248b75a97dc7bbbe97e6524651158
+  checksum: 10/21bf88563eeffca96e5880ed7d0f4719b652cc073a6fa913d111c2269d9395ef72d35715f5b0619a561c16d395159411d1dda21ee9ae0d1b347d28e917ba15cd
   languageName: node
   linkType: hard
 
-"@percy/cli@npm:^1.33.1":
-  version: 1.33.1
-  resolution: "@percy/cli@npm:1.33.1"
+"@percy/cli@npm:^1.33.2":
+  version: 1.33.2
+  resolution: "@percy/cli@npm:1.33.2"
   dependencies:
-    "@percy/cli-app": "npm:1.33.1"
-    "@percy/cli-build": "npm:1.33.1"
-    "@percy/cli-command": "npm:1.33.1"
-    "@percy/cli-config": "npm:1.33.1"
-    "@percy/cli-doctor": "npm:1.33.1"
-    "@percy/cli-exec": "npm:1.33.1"
-    "@percy/cli-snapshot": "npm:1.33.1"
-    "@percy/cli-upload": "npm:1.33.1"
-    "@percy/client": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
+    "@percy/cli-app": "npm:1.33.2"
+    "@percy/cli-build": "npm:1.33.2"
+    "@percy/cli-command": "npm:1.33.2"
+    "@percy/cli-config": "npm:1.33.2"
+    "@percy/cli-doctor": "npm:1.33.2"
+    "@percy/cli-exec": "npm:1.33.2"
+    "@percy/cli-snapshot": "npm:1.33.2"
+    "@percy/cli-upload": "npm:1.33.2"
+    "@percy/client": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
   bin:
     percy: bin/run.cjs
-  checksum: 10/ecfcabb57d3d91c3c7c7c40ae2e53dd80d23b5d549a0ef7e111e46fb6754a76de316f72f10b1d2f2e1424b20f48aa373d79e8beb6b631605515ab6a1c7887502
+  checksum: 10/e5e0730ca90ca07c92f4d523ce49cd646dbacdda9ba37205cfae5dd81c9c66941c877e8493970ea64a44638a51c00da28ef0c0286b54374d70ba2e9880ff098f
   languageName: node
   linkType: hard
 
-"@percy/client@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/client@npm:1.33.1"
+"@percy/client@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/client@npm:1.33.2"
   dependencies:
-    "@percy/config": "npm:1.33.1"
-    "@percy/env": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
+    "@percy/config": "npm:1.33.2"
+    "@percy/env": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
     pac-proxy-agent: "npm:^7.0.2"
     pako: "npm:^2.1.0"
-  checksum: 10/0b6f3a890d3847912970d6dee797ff2bc42df68fe3ecd42ddac8bb54f0e91c8c92a14989faf323c034dedd6cc61cf75756471e90984a61744441a6a374a91941
+  checksum: 10/7d4be30c1751f341b34c7efeeff4162165549ac33fba1d4e685a6e3e03a69c9201a2a297c489d2ad0cc74d5b0e6d401cd6fe79c80f405747cd7c8a0d8928a6d0
   languageName: node
   linkType: hard
 
-"@percy/config@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/config@npm:1.33.1"
+"@percy/config@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/config@npm:1.33.2"
   dependencies:
-    "@percy/logger": "npm:1.33.1"
+    "@percy/logger": "npm:1.33.2"
     ajv: "npm:^8.6.2"
     cosmiconfig: "npm:^8.0.0"
     yaml: "npm:^2.0.0"
-  checksum: 10/64207647656afb5991b97898213c97cbc2db34b01ae641394ee5d89fd637706eec5430405e42ca33cee5e7b196bd26ec71f9616b345f05669231a5e4e7786aff
+  checksum: 10/f5ead00726be9f0cfba1e0765f5bf5b8c6918f74f30e14b50a589798272559ee8f38cdfbc793bfbba1da4390725f22192b95529061649e15f0248fe55018a0dc
   languageName: node
   linkType: hard
 
-"@percy/core@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/core@npm:1.33.1"
+"@percy/core@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/core@npm:1.33.2"
   dependencies:
     "@grpc/grpc-js": "npm:^1.14.3"
     "@grpc/proto-loader": "npm:^0.8.0"
-    "@percy/cli-doctor": "npm:1.33.1"
-    "@percy/cli-pdf": "npm:1.33.1"
-    "@percy/client": "npm:1.33.1"
-    "@percy/config": "npm:1.33.1"
-    "@percy/dom": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
-    "@percy/monitoring": "npm:1.33.1"
-    "@percy/webdriver-utils": "npm:1.33.1"
+    "@percy/cli-doctor": "npm:1.33.2"
+    "@percy/cli-pdf": "npm:1.33.2"
+    "@percy/client": "npm:1.33.2"
+    "@percy/config": "npm:1.33.2"
+    "@percy/dom": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
+    "@percy/monitoring": "npm:1.33.2"
+    "@percy/webdriver-utils": "npm:1.33.2"
     adm-zip: "npm:^0.6.0"
     busboy: "npm:^1.6.0"
     content-disposition: "npm:^0.5.4"
     cross-spawn: "npm:^7.0.3"
     fast-glob: "npm:^3.2.11"
-    fast-xml-parser: "npm:^4.4.1"
+    fast-xml-parser: "npm:^4.5.7"
     micromatch: "npm:^4.0.8"
     mime-types: "npm:^2.1.34"
     pako: "npm:^2.1.0"
@@ -806,61 +806,61 @@ __metadata:
       optional: true
     "@percy/cli-pdf":
       optional: true
-  checksum: 10/73410739deced7f511c749cfcb6e54dca6ecb18782a5a78c534cb701e9e243d7748aebbcdf2c2f7b5bf4deaedca359053910366d844acb8f395755161618fc7f
+  checksum: 10/e70cbcdcc0e8bb10008a2db6e633dce1e585d82e6e746c5585f5f485979a20f6020f3f71f322e2e227afa8784a93d63a77180644c873146641e39138bbfc57bc
   languageName: node
   linkType: hard
 
-"@percy/dom@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/dom@npm:1.33.1"
-  checksum: 10/c307b33a9cee3d20e4bac477ec12683d790f406d6c2668ece5723a5b4afcd591dd71df95fe4dc7d5f6a812d8776f478a3717396df83325ed152b6845a9f50c5e
+"@percy/dom@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/dom@npm:1.33.2"
+  checksum: 10/8179f04530fe8989bf6699387871d17bccaec49c722b85b59da610f1aff237ae21b57ae980bba3448db41d12e1a5253817d94f1508feae0670bdfb29d2e60037
   languageName: node
   linkType: hard
 
-"@percy/env@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/env@npm:1.33.1"
+"@percy/env@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/env@npm:1.33.2"
   dependencies:
-    "@percy/logger": "npm:1.33.1"
-  checksum: 10/d3362945fef474412c0cfbb6ff356e176366c32f1b0a0264f80169d53b40f4b2ce7757db956d7f7468de5fd4bfd19b8a92870826d884b17fdc83346bd3c7e7ec
+    "@percy/logger": "npm:1.33.2"
+  checksum: 10/99ebaae84227590b9b98463e3a80c16448ec174e72baa9b79b998a400ad736ed387df748a3e758da7528c7b7fd3c9ba21c6dcd0213db00b46587ec4d9f2458f2
   languageName: node
   linkType: hard
 
-"@percy/logger@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/logger@npm:1.33.1"
-  checksum: 10/23b1eff3352729952888041698f23196632c85073deedb502794841b0da14f28abe160e277da3d296da1b8574e85a8819c8a12bde38e8d47d5743a35f8982b4a
+"@percy/logger@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/logger@npm:1.33.2"
+  checksum: 10/0e5ee7ae5d9608816912c3c67acbf55446b4f17b286416e5feedf207ef277f9ca67c9500b4e07f5e0fc77a63e53d76d10ed3a15d62a6db7470fa58e612fc79ff
   languageName: node
   linkType: hard
 
-"@percy/monitoring@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/monitoring@npm:1.33.1"
+"@percy/monitoring@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/monitoring@npm:1.33.2"
   dependencies:
-    "@percy/config": "npm:1.33.1"
-    "@percy/logger": "npm:1.33.1"
-    "@percy/sdk-utils": "npm:1.33.1"
+    "@percy/config": "npm:1.33.2"
+    "@percy/logger": "npm:1.33.2"
+    "@percy/sdk-utils": "npm:1.33.2"
     systeminformation: "npm:^5.31.6"
-  checksum: 10/7522c44e2a135c3a00f849ae4cd86d68485272355e1d58eecac4e4c08281a99dc0f098547b4569e56e5cdc7957e425fb98855daa356d81f7c2e55d1cfcdfb1d9
+  checksum: 10/bef5626a4e8c38a0ef2ad730a68e02ead419834cd8e91b1c844f5cbcd80a31ecda81be90de299714d1dad1406766476254ae8a1bf7ade1fa25aaa87168e8114f
   languageName: node
   linkType: hard
 
-"@percy/sdk-utils@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/sdk-utils@npm:1.33.1"
+"@percy/sdk-utils@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/sdk-utils@npm:1.33.2"
   dependencies:
     pac-proxy-agent: "npm:^7.0.2"
-  checksum: 10/5fd35e9ef43cb92b6aca2657ea2da5367847ff106020738969728400688de934487b0123bc7712c2a542fb66ccd0c74bca392e8048ccb85eea0d4fe56c153006
+  checksum: 10/e2d9989f8b146f1f40b947be8483f03157dda6b95accb33cd80e4bb24d05555038edeac0b97618221d8eae3ad2a13c8337e174bad958b18c8ad58c706030e78a
   languageName: node
   linkType: hard
 
-"@percy/webdriver-utils@npm:1.33.1":
-  version: 1.33.1
-  resolution: "@percy/webdriver-utils@npm:1.33.1"
+"@percy/webdriver-utils@npm:1.33.2":
+  version: 1.33.2
+  resolution: "@percy/webdriver-utils@npm:1.33.2"
   dependencies:
-    "@percy/config": "npm:1.33.1"
-    "@percy/sdk-utils": "npm:1.33.1"
-  checksum: 10/5be5b691a7dda1c02780c7e9130f250562f3b4a96bc5c3ad93fd15972956141d426733c21e16e1aaf266310c935cdead0e9e4afbc97407d17c7f4ddab04b6c4a
+    "@percy/config": "npm:1.33.2"
+    "@percy/sdk-utils": "npm:1.33.2"
+  checksum: 10/38b8034286359bde0c23d9422c591d27b1f9fbd994bf014991265bcb1c6993006e371b2980cb3b0660a992bccd69a3eee878aef847d4aa935dce218056e25fcc
   languageName: node
   linkType: hard
 
@@ -1377,7 +1377,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^2.0.2":
+"brace-expansion@npm:^2.0.1":
   version: 2.1.8
   resolution: "brace-expansion@npm:2.1.8"
   dependencies:
@@ -2462,7 +2462,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-xml-parser@npm:^4.4.1":
+"fast-xml-parser@npm:^4.5.7":
   version: 4.5.7
   resolution: "fast-xml-parser@npm:4.5.7"
   dependencies:
@@ -2632,7 +2632,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "frontend@workspace:."
   dependencies:
-    "@percy/cli": "npm:^1.33.1"
+    "@percy/cli": "npm:^1.33.2"
     jasmine-browser-runner: "npm:^5.0.0"
     jasmine-core: "npm:^7.0.2"
     nyc: "npm:^18.0.0"
@@ -4168,12 +4168,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^9.0.0":
-  version: 9.0.9
-  resolution: "minimatch@npm:9.0.9"
+"minimatch@npm:^5.1.9":
+  version: 5.1.9
+  resolution: "minimatch@npm:5.1.9"
   dependencies:
-    brace-expansion: "npm:^2.0.2"
-  checksum: 10/b91fad937deaffb68a45a2cb731ff3cff1c3baf9b6469c879477ed16f15c8f4ce39d63a3f75c2455107c2fdff0f3ab597d97dc09e2e93b883aafcf926ef0c8f9
+    brace-expansion: "npm:^2.0.1"
+  checksum: 10/23b4feb64dcb77ba93b70a72be551eb2e2677ac02178cf1ed3d38836cc4cd84802d90b77f60ef87f2bac64d270d2d8eba242e428f0554ea4e36bfdb7e9d25d0c
   languageName: node
   linkType: hard
 

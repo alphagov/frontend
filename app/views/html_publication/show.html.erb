@@ -10,6 +10,8 @@
   <%= stylesheet_link_tag "views/_csv_preview" %>
 <% end %>
 
+<% content_for :column_width do %>quarters<% end %>
+
 <% content_for :header do %>
   <% if content_item.organisations %>
     <div class="publication-external">

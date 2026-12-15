@@ -11,7 +11,7 @@
   <%= t("formats.html_publication.print_meta_data.third_party") %>
 </p>
 <p>
-  <%= t("formats.html_publication.print_meta_data.available_at", url: @presenter.full_path(request)) %>
+  <%= t("formats.html_publication.print_meta_data.available_at", url: content_item_presenter.full_path(request)) %>
 </p>
 <% unless content_item.isbn.blank? %>
   <p>

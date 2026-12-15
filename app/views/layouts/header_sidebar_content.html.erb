@@ -43,6 +43,17 @@
           </div>
         <% end %>
       </div>
+
+      <% @footer = capture do %>
+        <%= yield :footer %>
+      <% end %>
+      <% if @footer.present? %>
+        <div class="govuk-grid-row gem-print-columns-none">
+          <div class="govuk-grid-column-two-thirds">
+            <%= @footer %>
+          </div>
+        </div>
+      <% end %>
     </main>
     <%= render "shared/asset_manager_session" %>
   </div>

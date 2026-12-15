@@ -680,7 +680,7 @@ GEM
       regexp_parser (>= 2.0)
       rubocop (~> 1.86, >= 1.86.2)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.0)
+    rubyzip (3.7.1)
     sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
@@ -692,7 +692,7 @@ GEM
     sass-embedded (1.85.1-x86_64-linux-gnu)
       google-protobuf (~> 4.29)
     securerandom (0.4.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -789,7 +789,7 @@ DEPENDENCIES
   rspec
   rspec-rails
   rubocop-govuk
-  selenium-webdriver (~> 4.54)
+  selenium-webdriver (~> 4.55)
   simplecov
   sprockets-rails
   terser

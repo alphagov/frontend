@@ -35,8 +35,11 @@ private
     ENV["ELECTIONS_API_KEY"]
   end
 
+  def endpoint
+    postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"
+  end
+
   def request_url
-    endpoint = postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"
     "#{api_base_path}/#{endpoint}?token=#{api_key}"
   end
 end

@@ -20,7 +20,6 @@ module ApplicationHelper
                             homepage
                             mini_site
                             service_manual_homepage
-                            service_manual_guide
                             service_manual_service_standard
                             service_manual_service_toolkit
                             service_manual_topic

@@ -12,7 +12,7 @@ class ElectoralService
   def make_request
     retries = MAX_RETRIES
     @body = begin
-      Rails.cache.fetch(request_url, expires_in: 1.minute) do
+      Rails.cache.fetch(request_cache_key, expires_in: 1.minute) do
         JSON.parse(RestClient.get(request_url, {}))
       end
     rescue RestClient::InternalServerError => e
@@ -37,6 +37,10 @@ private
 
   def endpoint
     postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"
+  end
+
+  def request_cache_key
+    "ElectoralAPI/#{Digest::SHA256.hexdigest(endpoint)}"
   end
 
   def request_url

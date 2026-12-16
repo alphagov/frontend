@@ -27,16 +27,16 @@ private
 
   attr_reader :postcode, :uprn
 
-  def request_url
-    endpoint = postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"
-    "#{api_base_path}/#{endpoint}?token=#{api_key}"
+  def api_base_path
+    ENV["ELECTIONS_API_URL"]
   end
 
   def api_key
     ENV["ELECTIONS_API_KEY"]
   end
 
-  def api_base_path
-    ENV["ELECTIONS_API_URL"]
+  def request_url
+    endpoint = postcode.present? ? "postcode/#{postcode}" : "address/#{uprn}"
+    "#{api_base_path}/#{endpoint}?token=#{api_key}"
   end
 end

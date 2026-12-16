@@ -16,15 +16,13 @@ module ApplicationHelper
   def show_breadcrumbs?(content_item)
     return false if content_item.nil?
 
-    no_breadcrumbs_for = %w[history
-                            homepage
+    no_breadcrumbs_for = %w[homepage
                             mini_site
                             service_manual_homepage
                             service_manual_service_standard
                             service_manual_service_toolkit
                             service_manual_topic
                             topical_event
-                            topical_event_about_page
                             worldwide_corporate_information_page
                             worldwide_office
                             worldwide_organisation]

@@ -74,5 +74,27 @@ RSpec.describe ElectoralService do
         expect(uprn_stub).to have_been_requested.once
       end
     end
+
+    describe "caching" do
+      let(:response) { { "hello" => "there" } }
+      let!(:postcode_stub) { stub_api_postcode_lookup(postcode, response: response.to_json, status:) }
+      let(:status) { 200 }
+
+      around do |example|
+        previous_cache = Rails.cache
+        Rails.cache = ActiveSupport::Cache::MemoryStore.new
+        example.run
+        Rails.cache = previous_cache
+      end
+
+      it "caches results of the lookup" do
+        with_electoral_api_url do
+          electoral_service.make_request
+          electoral_service.make_request
+        end
+
+        expect(postcode_stub).to have_been_requested.once
+      end
+    end
   end
 end

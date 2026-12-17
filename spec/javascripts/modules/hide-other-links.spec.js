@@ -43,7 +43,7 @@ describe('A hide-other-links module', function () {
     })
 
     it('has the correct visually hidden text in the link', function () {
-      expect(list.querySelector('.show-other-content .govuk-visually-hidden').textContent).toBe('worldwide location news')
+      expect(list.querySelector('.show-other-content span.govuk-visually-hidden').textContent).toBe('worldwide location news')
     })
 
     it('sets the correct aria value', function () {
@@ -71,6 +71,10 @@ describe('A hide-other-links module', function () {
 
     it('does not hide any links', function () {
       expect(list.querySelector('.other-content')).toBeNull()
+    })
+
+    it('does not have visually hidden text in the link', function () {
+      expect(list.querySelector('.show-other-content .govuk-visually-hidden')).toBeNull()
     })
   })
 
@@ -105,6 +109,32 @@ describe('A hide-other-links module', function () {
 
     it('the show link does not appear', function () {
       expect(list.querySelector('.animals-without-text-attribute .show-other-content')).toBeNull()
+    })
+
+    it('does not have visually hidden text', function () {
+      expect(list.querySelector('.show-other-content .govuk-visually-hidden')).toBeNull()
+    })
+  })
+
+  describe('with a list but without data-hide-other-links-visually-hidden-link-text', function () {
+    beforeEach(function () {
+      list.classList.add('animals-without-text-attribute')
+      list.setAttribute('data-hide-other-links-link-text', 'Show 3 more ')
+      list.innerHTML = `
+        <a href="http://en.wikipedia.org/wiki/dog">Dog</a>,
+        <a href="http://en.wikipedia.org/wiki/cat">Cat</a>,
+        <a href="http://en.wikipedia.org/wiki/cow">Cow</a> and
+        <a href="http://en.wikipedia.org/wiki/pig">Pig</a>.
+      `
+      subject()
+    })
+
+    it('creates a link to show hidden content', function () {
+      expect(list.querySelector('.show-other-content')).not.toBeNull()
+    })
+
+    it('does not have visually hidden text', function () {
+      expect(list.querySelector('.show-other-content .govuk-visually-hidden')).toBeNull()
     })
   })
 

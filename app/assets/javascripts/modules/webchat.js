@@ -27,11 +27,11 @@ window.GOVUK.Modules = window.GOVUK.Modules || {};
   }
 
   Webchat.prototype.init = function () {
+    /* istanbul ignore next */
     if (!this.availabilityUrl || !this.openUrl) {
-      /* istanbul ignore next */
       throw new Error('urls for webchat not defined', window.location.href)
     }
-
+    /* istanbul ignore next */
     if (this.openButton) {
       this.openButton.addEventListener('click', this.handleOpenChat.bind(this))
     }

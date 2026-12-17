@@ -102,5 +102,14 @@ describe('Webchat', function () {
       expect($advisersBusy.classList.contains('govuk-!-display-none')).toBe(true)
       expect($advisersUnavailable.classList.contains('govuk-!-display-none')).toBe(true)
     })
+
+    it('attaches the event listener to the button if it exists', function () {
+      webchat = new GOVUK.Modules.Webchat(fixture.querySelector('.js-webchat'))
+      spyOn(webchat, 'handleOpenChat')
+      webchat.init()
+      const button = fixture.querySelector('.js-webchat-open-button')
+      button.click()
+      expect(webchat.handleOpenChat).toHaveBeenCalled()
+    })
   })
 })

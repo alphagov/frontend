@@ -2634,7 +2634,7 @@ __metadata:
   dependencies:
     "@percy/cli": "npm:^1.33.2"
     jasmine-browser-runner: "npm:^5.0.0"
-    jasmine-core: "npm:^7.0.2"
+    jasmine-core: "npm:^7.1.0"
     nyc: "npm:^18.0.0"
     standard: "npm:^17.1.2"
     stylelint: "npm:^17.16.0"
@@ -3589,10 +3589,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jasmine-core@npm:^7.0.2":
-  version: 7.0.2
-  resolution: "jasmine-core@npm:7.0.2"
-  checksum: 10/5dd6ea610884ba297c07c6d7f92fadcc923d7f53c037e5d45aad04ec5e8489d88748789d5ddfb610022d9d8aa94647308946bd0e1de2e287fb944185b5bff96a
+"jasmine-core@npm:^7.1.0":
+  version: 7.1.0
+  resolution: "jasmine-core@npm:7.1.0"
+  checksum: 10/3c44e4ceca3ecc0ecc9709b6faa8a1c531117de1118cde3a8e15dfeefebe48d639807f730b08cd062bca2b2ea3f01b8a4f7f27acd25dcae74b3b70fdf45c4f86
   languageName: node
   linkType: hard
 

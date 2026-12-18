@@ -19,6 +19,13 @@ RSpec.describe "Topical Event About Page" do
     it "has body text" do
       expect(page).to have_text("The risk of Ebola to the UK remains low. The virus is only transmitted by direct contact with the blood or bodily fluids of an infected person.")
     end
+
+    it "displays breadcrumbs" do
+      expect(page).to have_css(".gem-c-breadcrumbs")
+      within(".gem-c-breadcrumbs") do
+        expect(page).to have_link("Ebola virus: UK government response", href: "/government/topical-events/ebola-virus-government-response")
+      end
+    end
   end
 
   describe "contents list" do

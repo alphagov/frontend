@@ -1,7 +1,8 @@
 class HtmlPublicationController < ContentItemsController
   include Cacheable
+  layout "header_sidebar_content"
 
   def show
-    @presenter = HtmlPublicationPresenter.new(content_item)
+    @content_item_presenter = HtmlPublicationPresenter.new(content_item)
   end
 end

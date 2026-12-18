@@ -1,6 +1,4 @@
 <% content_for :head do %>
-  <meta name="description" content="<%= content_item.description %>">
-
   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :faq } %>
   <% if set_up_business_video_ab_test_page? %>
     <%= set_up_business_video_variant.analytics_meta_tag.html_safe %>

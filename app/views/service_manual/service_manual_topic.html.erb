@@ -1,7 +1,6 @@
 <%= content_for :title, "#{content_item.title} - Service Manual - GOV.UK" %>
 
 <% content_for :head do %>
-  <meta name="description" content="<%= strip_tags(content_item.description) %>">
   <%= stylesheet_link_tag "views/_service-manual-topic", media: "all" %>
 <% end %>
 

@@ -1,9 +1,4 @@
 <% content_for :title do %><%= "Error: " if @location_error %>Find your local council - GOV.UK<% end %>
-<% content_for :head do %>
-  <% if content_item.description.present? %>
-    <meta name="description" content="<%= content_item.description %>">
-  <% end %>
-<% end %>
 
 <% content_for :header do %>
   <%= render "shared/headers/page_title", options: content_item_presenter.page_title_options %>

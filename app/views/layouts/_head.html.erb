@@ -1,3 +1,7 @@
+<% if content_item && content_item.description.present? %>
+  <meta name="description" content="<%= strip_tags(content_item.description) %>">
+<% end %>
+
 <%= csp_meta_tag %>
 
 <link title="Search" rel="search" type="application/opensearchdescription+xml" href="/search/opensearch.xml">

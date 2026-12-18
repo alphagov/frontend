@@ -5,9 +5,8 @@
     content_item: content_item.to_h %>
 <% end %>
 
-<%= render "shared/email_subscribe_unsubscribe_flash", { title: content_item.title } %>
-
 <% content_for :header do %>
+  <%= render "shared/email_subscribe_unsubscribe_flash", { title: content_item.title } %>
   <%= render "shared/headers/page_title", options: content_item_presenter.page_title_options %>
 <% end %>
 

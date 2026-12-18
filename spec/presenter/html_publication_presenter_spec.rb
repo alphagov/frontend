@@ -141,4 +141,45 @@ RSpec.describe HtmlPublicationPresenter do
       end
     end
   end
+
+  describe "with the chart component" do
+    context "with the economic estimates base path" do
+      let(:content_store_response) do
+        GovukSchemas::Example.find(:html_publication, example_name: "long_form_and_automatically_numbered_headings").tap do |example|
+          example["base_path"] = "/government/statistics/economic-estimates-employment-in-the-digital-sector-january-2025-to-december-2025/economic-estimates-employment-in-the-digital-sector-january-2025-to-december-2025"
+        end
+      end
+
+      it "is scoped to the right base path" do
+        expect(html_publication_presenter.is_chart_candidate?).to be(true)
+      end
+    end
+
+    context "without the economic estimates base path" do
+      let(:content_store_response) do
+        GovukSchemas::Example.find(:html_publication, example_name: "long_form_and_automatically_numbered_headings").tap do |example|
+          example["base_path"] = "/government/statistics/some-statistics"
+        end
+      end
+
+      it "is scoped to the right base path" do
+        expect(html_publication_presenter.is_chart_candidate?).to be(false)
+      end
+    end
+
+    it "removes headings" do
+      9.times do |i|
+        body = "<p><strong>#{described_class::HEADINGS_TO_REMOVE[i]}</strong></p>"
+        expect(html_publication_presenter.remove_headings(body)).to eq("")
+      end
+    end
+
+    it "replaces images with the chart component" do
+      allow(SecureRandom).to receive(:hex).and_return("1234") # Prevent IDs being unique
+      9.times do |i|
+        body = "<figure class=\"image embedded\"><div class=\"img\"><img src=\"#{described_class::CHARTS_TO_REPLACE[i]}\" alt=\"\"></div></figure>"
+        expect(html_publication_presenter.replace_charts(body)).to eq(html_publication_presenter.updated_charts[i])
+      end
+    end
+  end
 end

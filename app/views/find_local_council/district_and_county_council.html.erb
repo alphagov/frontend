@@ -20,15 +20,14 @@
 
   <% ga4_type = content_item.document_type.gsub("_", " ") %>
   <div class="local-authority-results govuk-!-margin-bottom-8"
-       data-module="ga4-auto-tracker"
-       data-ga4-auto="<%= {
-         event_name: "form_complete",
-         action: "complete",
-         type: ga4_type,
-         text: "#{@county.name},#{@district.name}",
-         tool_name: t("formats.local_transaction.find_council", locale: :en),
-      }.to_json %>">
-
+    data-module="ga4-auto-tracker"
+    data-ga4-auto="<%= {
+      event_name: "form_complete",
+      action: "complete",
+      type: ga4_type,
+      text: "#{@county.name},#{@district.name}",
+      tool_name: t("formats.local_transaction.find_council", locale: :en),
+  }.to_json %>">
     <div class="county-result group govuk-!-margin-bottom-6">
       <%= render "govuk_publishing_components/components/heading", {
         text: @county.name,

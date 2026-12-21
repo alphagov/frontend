@@ -10,13 +10,13 @@
 
     <%= render "govuk_publishing_components/components/heading", text: "Apply for this licence" %>
     <%= render partial: "location_form",
-                locals: {
-                  format: "licence",
-                  publication_format: "licence",
-                  postcode: @postcode,
-                margin_top: @location_error ? 5 : 0,
-                publication_title: content_item.title,
-                } %>
+      locals: {
+        format: "licence",
+        publication_format: "licence",
+        postcode: @postcode,
+      margin_top: @location_error ? 5 : 0,
+      publication_title: content_item.title,
+    } %>
 
     <div id="overview">
       <%= render "govuk_publishing_components/components/govspeak", {

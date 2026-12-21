@@ -13,6 +13,13 @@ RSpec.describe "Service manual service standard page" do
       expect(page).to have_css(".gem-c-lead-paragraph", text: "The Service Standard is a set of 18 criteria to help government create and run good digital services."), "No description found"
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "service standard page has points" do
       expect(points.length).to eq(3)
 

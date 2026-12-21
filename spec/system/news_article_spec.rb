@@ -12,6 +12,13 @@ RSpec.describe "News Article" do
     expect(page).to have_title("#{content_item['title']} - GOV.UK")
   end
 
+  it "includes the meta description" do
+    within("head", visible: :hidden) do
+      desc = page.find("meta[name=description]", visible: :hidden)
+      expect(desc["content"]).to eq(content_item["description"])
+    end
+  end
+
   it "has a heading" do
     expect(page).to have_css("h1", text: content_item["title"])
   end

@@ -17,6 +17,13 @@ RSpec.describe "Field of operation page" do
         expect(page.title).to eq("Iraq - GOV.UK")
       end
 
+      it "includes the meta description" do
+        within("head", visible: :hidden) do
+          desc = page.find("meta[name=description]", visible: :hidden)
+          expect(desc["content"]).to eq(content_store_response["description"])
+        end
+      end
+
       it "has the correct heading, context, and locale" do
         within("h1") do
           expect(page).to have_text("Operations in Iraq")

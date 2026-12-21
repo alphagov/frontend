@@ -16,6 +16,15 @@ RSpec.describe "Publication" do
       expect(page).to have_title("D17 9LY, Veolia ES (UK) Limited: environmental permit issued")
     end
 
+    it "includes the meta description" do
+      visit base_path
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_item["description"])
+      end
+    end
+
     it "includes the description" do
       visit base_path
 

@@ -6,6 +6,15 @@ RSpec.describe "HelpPage" do
 
   it_behaves_like "it has meta tags", "help_page", "about-govuk"
 
+  it "includes the meta description" do
+    visit "/help/about-govuk"
+
+    within("head", visible: :hidden) do
+      desc = page.find("meta[name=description]", visible: :hidden)
+      expect(desc["content"]).to eq("GOV.UK is the best place to find government services and information for citizens and businesses, guidance for professionals, government policy")
+    end
+  end
+
   context "when visiting 'help/:slug'" do
     it "displays the help page using a content item" do
       visit "/help/about-govuk"

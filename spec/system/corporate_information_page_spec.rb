@@ -14,6 +14,13 @@ RSpec.describe "CorporateInformationPage" do
       end
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     context "when the title already includes the organisation name" do
       before do
         content_item = content_store_response.merge("title" => "About us - Department of Health and Social Care", "base_path" => "/government/organisations/department-of-health/about")

@@ -12,6 +12,13 @@ RSpec.describe "Fatality Notice" do
       expect(page).to have_title("Sir George Pomeroy Colley killed in Boer War - Fatality notice - GOV.UK")
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq("It is with great sadness that the Ministry of Defence must confirm that Sir George Pomeroy Colley, died in battle in Zululand on 27 February 1881.")
+      end
+    end
+
     it "has a heading" do
       expect(page).to have_css("h1", text: "Sir George Pomeroy Colley killed in Boer War")
     end

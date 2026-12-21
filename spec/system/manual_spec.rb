@@ -15,6 +15,13 @@ RSpec.describe "Manual" do
       expect(page).to have_text(content_store_response["description"])
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "has only one element with id `content`" do
       content_ids = page.all('[id="content"]')
       expect(content_ids.count).to eq(1)

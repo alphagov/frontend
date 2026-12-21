@@ -13,6 +13,13 @@ RSpec.describe "Service Manual guide" do
         expect(page.status_code).to eq(200)
       end
 
+      it "includes the meta description" do
+        within("head", visible: :hidden) do
+          desc = page.find("meta[name=description]", visible: :hidden)
+          expect(desc["content"]).to eq(content_store_response["description"])
+        end
+      end
+
       it "service manual guide shows content owners" do
         within(".gem-c-metadata") do
           expect(page).to have_link("Agile delivery community")

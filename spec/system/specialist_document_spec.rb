@@ -36,6 +36,15 @@ RSpec.describe "Specialist Document" do
       expect(page).to have_css("h1", text: content_store_response["title"])
     end
 
+    it "includes the meta description" do
+      visit base_path
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "displays breadcrumbs" do
       visit base_path
 

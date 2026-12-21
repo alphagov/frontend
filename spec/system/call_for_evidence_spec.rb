@@ -13,6 +13,13 @@ RSpec.describe "CallForEvidence" do
       expect(page).to have_css("h1.gem-c-heading__text", text: content_store_response["title"])
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "displays the metadata at the top of the page" do
       within first(".gem-c-metadata") do
         expect(page).to have_text("From: Office for Health Improvement and Disparities and The Rt Hon Baroness Smith of Malvern")

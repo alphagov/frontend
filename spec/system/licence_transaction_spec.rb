@@ -46,6 +46,8 @@ RSpec.describe "LicenceTransaction" do
         expect(page.status_code).to eq(200)
         within("head", visible: :all) do
           expect(page).to have_title("Licence to kill - GOV.UK", exact: true)
+          desc = page.find("meta[name=description]", visible: :hidden)
+          expect(desc["content"]).to eq(@payload[:description])
         end
         within("#content") do
           within(".gem-c-heading h1") { expect(page).to have_title("Licence to kill") }

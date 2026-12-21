@@ -14,6 +14,15 @@ RSpec.describe "ElectoralLookUp" do
     click_button("Find")
   end
 
+  it "includes the meta description" do
+    visit electoral_services_path
+
+    within("head", visible: :hidden) do
+      desc = page.find("meta[name=description]", visible: :hidden)
+      expect(desc["content"]).to eq("If you find a stray dog and can't contact the owner, you must report it to the council")
+    end
+  end
+
   describe "local electoral office page" do
     it "contains a form for entering a postcode" do
       visit electoral_services_path

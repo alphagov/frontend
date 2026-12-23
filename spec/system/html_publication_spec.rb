@@ -23,7 +23,7 @@ RSpec.describe "HTML publication" do
           expect(page).to have_text("Published 17 January 2016")
         end
 
-        within "#contents" do
+        within ".sticky-column" do
           expect(page).to have_text("Contents")
           expect(page).to have_css(".gem-c-contents-list")
         end

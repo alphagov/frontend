@@ -1,7 +1,6 @@
 <%= content_for :title, "#{@content_item.title} - Service Manual - GOV.UK" %>
 <% content_for :head do %>
   <%= stylesheet_link_tag "views/_service-manual-guide", media: "all" %>
-  <meta name="description" content="<%= @content_item.description %>">
   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :article } %>
 <% end %>
 

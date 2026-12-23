@@ -19,6 +19,15 @@ RSpec.describe "Document Collection" do
       expect(page).to have_text("The standards set out what it takes to be a safe and responsible driver and rider and provide training to drivers and riders.")
     end
 
+    it "includes the meta description" do
+      visit base_path
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_item["description"])
+      end
+    end
+
     context "when there is page history" do
       let(:content_item) { GovukSchemas::Example.find(:document_collection, example_name: "document_collection_with_history") }
 

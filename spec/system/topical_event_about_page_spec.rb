@@ -12,6 +12,13 @@ RSpec.describe "Topical Event About Page" do
       expect(page).to have_title(content_store_response["title"])
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "has a lead paragraph taken from the description" do
       expect(page).to have_text(content_store_response["title"])
     end

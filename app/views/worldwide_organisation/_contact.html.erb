@@ -13,26 +13,26 @@
   <% end %>
 
   <% if contact.email.present? || contact.contact_form_link.present? || contact.phone_number_groups&.any? %>
+    <% if contact.email.present? %>
+      <p class="govuk-body">
+        <%= t("contact.email") %><br>
+        <%= mail_to contact.email, class: "govuk-link" %>
+      </p>
+    <% end %>
 
-      <% if contact.email.present? %>
-        <p class="govuk-body">
-          <%= t("contact.email") %><br>
-          <%= mail_to contact.email, class: "govuk-link" %>
-        </p>
-      <% end %>
-        <% if contact.contact_form_link.present? %>
-          <p class="govuk-body">
-            <%= t("contact.contact_form") %><br>
-            <%= link_to contact.contact_form_link, contact.contact_form_link, class: "govuk-link" %>
-          </p>
-        <% end %>
+    <% if contact.contact_form_link.present? %>
+      <p class="govuk-body">
+        <%= t("contact.contact_form") %><br>
+        <%= link_to contact.contact_form_link, contact.contact_form_link, class: "govuk-link" %>
+      </p>
+    <% end %>
 
-      <% contact.phone_number_groups&.each do |number| %>
-        <p class="govuk-body">
-          <%= number["title"] %> <br>
-          <span dir="ltr"><%= number["number"] %></span>
-        </p>
-      <% end %>
+    <% contact.phone_number_groups&.each do |number| %>
+      <p class="govuk-body">
+        <%= number["title"] %> <br>
+        <span dir="ltr"><%= number["number"] %></span>
+      </p>
+    <% end %>
   <% end %>
 
   <% if contact.comments.present? %>

@@ -14,6 +14,10 @@ RSpec.describe "CaseStudy" do
       visit "/government/case-studies/get-britain-building-carlisle-park"
 
       expect(page).to have_title("Get Britain Building: Carlisle Park - Case study - GOV.UK")
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq("Nearly 400 homes are set to be built on the site of a former tar distillery thanks to Gleeson Homes and HCA investment.")
+      end
 
       expect(page).to have_css("h1", text: "Get Britain Building: Carlisle Park")
       expect(page).to have_text("Nearly 400 homes are set to be built on the site of a former tar distillery thanks to Gleeson Homes and HCA investment.")

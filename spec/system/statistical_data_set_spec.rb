@@ -13,6 +13,15 @@ RSpec.describe "Statistical Data Set" do
       expect(page).to have_title("Olympics (TSGB10)")
     end
 
+    it "includes the meta description" do
+      visit base_path
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_item["description"])
+      end
+    end
+
     it "includes the description" do
       visit base_path
 

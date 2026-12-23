@@ -1,5 +1,4 @@
 <% content_for :head do %>
-  <meta name="description" content="<%= strip_tags(@content_item.description) %>">
   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :article } %>
 <% end %>
 
@@ -27,8 +26,8 @@
 <% content_for :sidebar do %>
   <% if content_item_presenter.contents.present? %>
     <%= render "govuk_publishing_components/components/contents_list",
-          contents: content_item_presenter.contents,
-          margin_bottom: 8 %>
+      contents: content_item_presenter.contents,
+      margin_bottom: 8 %>
   <% end %>
 <% end %>
 
@@ -40,9 +39,9 @@
       margin_bottom: 4,
     } %>
     <%= render "govuk_publishing_components/components/govspeak", {
-        margin_bottom: 8,
-      } do %>
-        <%= content_item_presenter.description %>
+      margin_bottom: 8,
+    } do %>
+      <%= content_item_presenter.description %>
     <% end %>
   <% end %>
 
@@ -76,4 +75,4 @@
   <% else %>
     <p class="govuk-body"><%= t("formats.fatality_notice.none_added") %></p>
   <% end %>
-  <% end %>
+<% end %>

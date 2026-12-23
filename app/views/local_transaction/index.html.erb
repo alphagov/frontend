@@ -3,9 +3,6 @@
   <%= render "govuk_publishing_components/components/machine_readable_metadata",
     schema: :article,
     content_item: content_item.to_h %>
-  <% if content_item.description.present? %>
-    <meta name="description" content="<%= content_item.description %>">
-  <% end %>
 <% end %>
 
 <% content_for :header do %>

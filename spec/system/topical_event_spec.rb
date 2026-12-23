@@ -21,6 +21,13 @@ RSpec.describe "Topical Event pages" do
     expect(page).to have_title("#{content_store_response['title']} - GOV.UK")
   end
 
+  it "includes the meta description" do
+    within("head", visible: :hidden) do
+      desc = page.find("meta[name=description]", visible: :hidden)
+      expect(desc["content"]).to eq(content_store_response["description"])
+    end
+  end
+
   it "sets the page meta description" do
     expect(page).to have_css("meta[name='description'][content='#{content_store_response['description']}']", visible: :hidden)
   end

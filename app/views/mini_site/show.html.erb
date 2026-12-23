@@ -27,11 +27,11 @@
 <% if content_item.valid_nations_count.between?(1, 3) %>
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <%= render "govuk_publishing_components/components/devolved_nations", {
-          national_applicability: content_item.national_applicability,
-          content_type: content_item.schema_name,
-          margin_bottom: 4,
-        } %>
+      <%= render "govuk_publishing_components/components/devolved_nations", {
+        national_applicability: content_item.national_applicability,
+        content_type: content_item.schema_name,
+        margin_bottom: 4,
+      } %>
     </div>
   </div>
 <% end %>
@@ -61,22 +61,22 @@
     <% end %>
   </div>
 
-    <div class="govuk-grid-column-one-third">
-      <% if content_item_presenter.formatted_social_media_links.any? %>
-        <%= render "govuk_publishing_components/components/heading", {
-          text: "Follow us",
-          font_size: "l",
-          margin_bottom: 1,
-          padding: true,
-          border_top: 5,
-        } %>
+  <div class="govuk-grid-column-one-third">
+    <% if content_item_presenter.formatted_social_media_links.any? %>
+      <%= render "govuk_publishing_components/components/heading", {
+        text: "Follow us",
+        font_size: "l",
+        margin_bottom: 1,
+        padding: true,
+        border_top: 5,
+      } %>
 
-        <%= render "govuk_publishing_components/components/share_links", {
-          stacked: true,
-          links: content_item_presenter.formatted_social_media_links,
-          track_as_follow: true,
-          margin_bottom: 8,
-        } %>
-      <% end %>
+      <%= render "govuk_publishing_components/components/share_links", {
+        stacked: true,
+        links: content_item_presenter.formatted_social_media_links,
+        track_as_follow: true,
+        margin_bottom: 8,
+      } %>
+    <% end %>
   </div>
 </div>

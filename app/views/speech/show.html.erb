@@ -1,6 +1,5 @@
 <% content_for :head do %>
-   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :news_article } %>
-   <meta name="description" content="<%= strip_tags(content_item.description) %>">
+  <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :news_article } %>
 <% end %>
 
 <% content_for :header do %>

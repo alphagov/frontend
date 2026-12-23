@@ -3,9 +3,9 @@
 <% end %>
 
 <% content_for :content do %>
-    <%= render "govuk_publishing_components/components/contents_list",
-            contents: @content_item_presenter.headers_for_contents_list_component,
-            underline_links: true %>
+  <%= render "govuk_publishing_components/components/contents_list",
+    contents: @content_item_presenter.headers_for_contents_list_component,
+    underline_links: true %>
   <article>
     <%= render "govuk_publishing_components/components/govspeak", {} do
       raw(content_item.body)

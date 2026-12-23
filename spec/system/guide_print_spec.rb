@@ -12,6 +12,13 @@ RSpec.describe "Guide Print" do
       expect(page).to have_css("#guide-print")
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "is not indexable by search engines" do
       expect(page).to have_css("meta[name='robots'][content='noindex, nofollow']", visible: :hidden)
     end

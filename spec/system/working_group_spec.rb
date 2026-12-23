@@ -12,6 +12,13 @@ RSpec.describe "Working Group" do
       expect(page).to have_title(content_item["title"])
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_item["description"])
+      end
+    end
+
     it "includes the description" do
       expect(page).to have_text(content_item["description"])
     end

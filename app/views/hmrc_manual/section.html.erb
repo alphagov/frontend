@@ -1,7 +1,3 @@
-<% content_for :head do %>
-  <meta name="description" content="<%= content_item.description %>">
-<% end %>
-
 <% content_for :title do %>
   <%= build_page_title([content_item.section_id, content_item.title, t("formats.manuals.hmrc_manual_type")]) %>
 <% end %>
@@ -13,13 +9,13 @@
   } %>
 
   <%= render "govuk_publishing_components/components/breadcrumbs", {
-        border: "bottom",
-        margin_bottom: 6,
-        breadcrumbs: @presenter.breadcrumbs,
-        aria: {
-          label: "Contents",
-        },
-        collapse_on_mobile: false } %>
+    border: "bottom",
+    margin_bottom: 6,
+    breadcrumbs: @presenter.breadcrumbs,
+    aria: {
+      label: "Contents",
+    },
+    collapse_on_mobile: false } %>
 <% end %>
 
 <article aria-labelledby="section-title">

@@ -13,6 +13,13 @@ RSpec.describe "Consultation" do
       expect(page).to have_css("h1.gem-c-heading__text", text: content_store_response["title"])
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_store_response["description"])
+      end
+    end
+
     it "does not render the lead paragraph" do
       expect(page).to have_no_css("gem-c-lead-paragraph")
     end

@@ -16,5 +16,14 @@ RSpec.describe "Help" do
 
       expect(page).to have_title("Help using GOV.UK")
     end
+
+    it "includes the meta description" do
+      visit "/help"
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq("Find out about GOV.UK, including the use of cookies, accessibility of the site, the privacy notice and terms and conditions of use.")
+      end
+    end
   end
 end

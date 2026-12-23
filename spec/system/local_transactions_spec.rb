@@ -63,6 +63,13 @@ RSpec.describe "LocalTransactions" do
     context "when visiting the local transaction without specifying a location" do
       before { visit "/pay-bear-tax" }
 
+      it "includes the meta description" do
+        within("head", visible: :hidden) do
+          desc = page.find("meta[name=description]", visible: :hidden)
+          expect(desc["content"]).to eq(payload[:description])
+        end
+      end
+
       it "displays the page content" do
         expect(page).to have_title("Pay your bear tax")
         expect(page).to have_text("owning or looking after a bear")

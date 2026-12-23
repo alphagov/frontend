@@ -1,9 +1,6 @@
 <% content_for :title, "#{content_item.title}: #{t('formats.local_transaction.search_result')} - GOV.UK" %>
 <% content_for :head do %>
   <%= stylesheet_link_tag "views/_local-transaction", media: "all" %>
-  <% if content_item.description.present? %>
-    <meta name="description" content="<%= content_item.description %>">
-  <% end %>
 <% end %>
 
 <% content_for :header do %>

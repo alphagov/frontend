@@ -12,6 +12,7 @@ RSpec.describe "Places" do
       schema_name: "place",
       document_type: "place",
       public_updated_at: "2012-10-02T15:21:03+00:00",
+      description: "Find the passport office nearest you",
       details: {
         introduction:
           "<p>Enter your postcode to find a passport interview office near you.</p>",
@@ -75,6 +76,8 @@ RSpec.describe "Places" do
 
       within("head", visible: :all) do
         expect(page).to have_css("title", text: "Find a passport interview office - GOV.UK", visible: :all)
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(@payload[:description])
       end
 
       within("#content") do

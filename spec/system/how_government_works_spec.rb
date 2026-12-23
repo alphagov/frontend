@@ -11,6 +11,15 @@ RSpec.describe "How Government Works" do
       expect(page).to have_title("How government works")
     end
 
+    it "includes the meta description" do
+      visit base_path
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq(content_item["description"])
+      end
+    end
+
     it "displays the current prime minister" do
       visit base_path
 

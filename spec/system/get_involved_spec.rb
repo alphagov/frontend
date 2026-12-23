@@ -20,6 +20,13 @@ RSpec.describe "Get Involved" do
       expect(page).to have_css("h1", text: "Get involved")
     end
 
+    it "includes the meta description" do
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq("The prefix route under which almost all government content is published.")
+      end
+    end
+
     it "includes the correct number of open consultations" do
       expect(page).to have_css(".gem-c-big-number", text: /83.+Open consultations/m)
     end

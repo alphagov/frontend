@@ -15,6 +15,15 @@ RSpec.describe "Answer" do
       expect(page).to have_text("Bydd angen cod cychwyn arnoch i ddechrau defnyddio’r holl wasanaethau hyn, ac eithrio TAW. Anfonir hwn atoch cyn pen saith diwrnod gwaith ar ôl i chi gofrestru. Os ydych chi’n byw dramor, gall gymryd hyd at 21 diwrnod i gyrraedd.")
     end
 
+    it "includes the meta description" do
+      visit "/gwasanaethau-ar-lein-cymraeg-cthem"
+
+      within("head", visible: :hidden) do
+        desc = page.find("meta[name=description]", visible: :hidden)
+        expect(desc["content"]).to eq("Gallwch ddefnyddio’r gwasanaethau canlynol gan Gyllid a Thollau Ei Mawrhydi (CThEM) ar-lein yn y Gymraeg - Hunanasesu, TAW, Treth Gorfforaeth, Talu Wrth Ennill Ar-lein i gyflogwyr, Elusennau Ar-lein, Toll Peiriannau Hapchwarae")
+      end
+    end
+
     it "renders related links correctly" do
       visit "/gwasanaethau-ar-lein-cymraeg-cthem"
 

@@ -1,5 +1,4 @@
 <% content_for :head do %>
-  <meta name="description" content="<%= content_item.description %>">
   <%= render "govuk_publishing_components/components/machine_readable_metadata", { content_item: content_item.to_h, schema: :article } %>
 <% end %>
 
@@ -37,13 +36,13 @@
 
   <% if content_item.outcome? %>
     <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l">
-      <header>
-        <%= render "govuk_publishing_components/components/heading", {
-          heading_level: 2,
-          margin_bottom: 4,
-          text: t("formats.call_for_evidence.original_call_for_evidence"),
-        } %>
-      </header>
+    <header>
+      <%= render "govuk_publishing_components/components/heading", {
+        heading_level: 2,
+        margin_bottom: 4,
+        text: t("formats.call_for_evidence.original_call_for_evidence"),
+      } %>
+    </header>
   <% end %>
 
   <%= render partial: "shared/phased/summary_banner" %>

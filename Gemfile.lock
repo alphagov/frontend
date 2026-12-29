@@ -125,7 +125,7 @@ GEM
       railties (>= 6.0.0)
       sass-embedded (~> 1.63)
     date (3.7.1)
-    debug (1.13.1)
+    debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
     debug_inspector (1.2.0)
